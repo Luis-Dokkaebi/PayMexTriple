@@ -12,6 +12,13 @@ describe("landedCost", () => {
     expect(c.totalMxn).toBeCloseTo(c.customsValueMxn * 1.208 + BROKER_FEE_MXN, 6);
     expect(c.perUnitMxn).toBeCloseTo(c.totalMxn / 100, 6);
   });
+  test("domestic supplier skips tariff, DTA, broker and import VAT", () => {
+    const c = landedCost({ unitUsd: 10, qty: 100, kgPerUnit: 1, freight: SEA, tariffPct: 0.2, fxRate: 19, domestic: true });
+    expect(c.tariffMxn).toBe(0);
+    expect(c.brokerMxn).toBe(0);
+    expect(c.ivaMxn).toBe(0);
+    expect(c.totalMxn).toBeCloseTo(c.customsValueMxn, 6);
+  });
   test("rejects zero quantity", () => {
     expect(() => landedCost({ unitUsd: 10, qty: 0, kgPerUnit: 1, freight: SEA, tariffPct: 0, fxRate: 19 })).toThrow();
   });

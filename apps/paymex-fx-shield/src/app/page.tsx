@@ -8,13 +8,18 @@ import { MarkovEngine } from "@/components/MarkovEngine";
 import { CheckoutFlow } from "@/components/CheckoutFlow";
 import { InterestForm } from "@/shared/components/InterestForm";
 import { RiskLoopDiagram } from "@/components/RiskLoopDiagram";
+import { QuantSimulator } from "@/components/QuantSimulator";
+import { AgentHypergraph } from "@/components/AgentHypergraph";
+import { CyberDefense } from "@/components/CyberDefense";
+import { MathAnnex } from "@/components/MathAnnex";
+import { ModalButton } from "@/shared/components/ModalButton";
 
 const NAV = [
-  { href: "#merma", label: "La merma" },
-  { href: "#riesgo", label: "Cómo funciona" },
-  { href: "#motor", label: "Motor" },
-  { href: "#simulador", label: "Simulador" },
-  { href: "#vision", label: "Visión" },
+  { href: "#tarjeta", label: "Tarjeta del Uno" },
+  { href: "#agentes", label: "Agentes" },
+  { href: "#motor", label: "Regímenes" },
+  { href: "#simulador", label: "Seguro" },
+  { href: "#ciber", label: "Ciberdefensa" },
 ];
 
 const BASE_USD = 10_000;
@@ -39,13 +44,22 @@ const MODELS = [
 export default function Home() {
   return (
     <>
-      <SiteHeader product="FX Shield" nav={NAV} badge="Idea original" />
+      <SiteHeader
+        product="FX Shield"
+        nav={NAV}
+        badge="Motor cuantitativo · idea original"
+        actions={
+          <ModalButton label="Anexo matemático" title="Anexo Matemático Cuantitativo" wide className="hidden rounded-full border border-amber-500 px-3 py-1.5 text-sm text-amber-700 hover:bg-amber-500/10 sm:inline dark:text-amber-300">
+            <MathAnnex />
+          </ModalButton>
+        }
+      />
       <main id="contenido">
         {/* Hero */}
         <section className="relative overflow-hidden bg-pm-deep px-4 pb-24 pt-20 text-pm-paper">
           <HeroGlyph />
           <div className="relative mx-auto max-w-6xl">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-pm-gold">Pay Mex FX Shield</p>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-pm-gold">Pay Mex FX Shield · Motor cuantitativo de cobertura autofinanciable y ciberdefensa activa</p>
             <h1 className="mt-4 max-w-4xl text-balance text-4xl font-bold leading-tight sm:text-6xl">
               Vendiste en dólares. Cobras en 60 días. ¿Cuánto vale tu dinero cuando llega?
             </h1>
@@ -53,12 +67,48 @@ export default function Home() {
               Ningún importador ni exportador se está protegiendo. El dinero se les sale como agua. Pay Mex FX Shield te devuelve lo
               que pactaste, sin importar a dónde se mueva el tipo de cambio.
             </p>
+            <div className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-white/15 bg-black/20 p-4">
+                <p className="text-xs text-pm-paper/70">Operación</p>
+                <p className="font-mono text-lg">{fmtUSD(1_000_000)} · 60 días</p>
+              </div>
+              <div className="rounded-xl border border-white/15 bg-black/20 p-4">
+                <p className="text-xs text-pm-paper/70">Tipo de cambio</p>
+                <p className="font-mono text-lg">19.60 → 17.00</p>
+              </div>
+              <div className="rounded-xl border border-red-500/50 bg-red-500/10 p-4">
+                <p className="text-xs text-pm-paper/70">Sin cobertura</p>
+                <p className="font-mono text-lg text-red-400">{fmtMXN(-2_600_000)}</p>
+              </div>
+            </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#simulador" className="rounded-xl bg-pm-accent px-6 py-3 font-semibold text-pm-ink hover:brightness-110">Asegura mi operación</a>
+              <a href="#tarjeta" className="rounded-xl bg-pm-accent px-6 py-3 font-semibold text-pm-ink hover:brightness-110">Ver el motor en acción</a>
+              <a href="#simulador" className="rounded-xl border border-pm-paper/40 px-6 py-3 font-semibold hover:bg-white/10">Asegura mi operación</a>
               <a href="#riesgo" className="rounded-xl border border-pm-paper/40 px-6 py-3 font-semibold hover:bg-white/10">Cómo funciona</a>
             </div>
           </div>
         </section>
+
+        {/* Motor cuantitativo */}
+        <Section
+          id="tarjeta"
+          eyebrow="Motor cuantitativo"
+          title="La Tarjeta del Uno Financiera"
+          intro="Mueve cualquier control: el motor recalcula al instante cuánto pierdes sin cobertura y cuánto conservas con la estrategia sintética (permuta, ETF inverso y commodity)."
+        >
+          <QuantSimulator />
+        </Section>
+
+        {/* Grafo dinámico */}
+        <Section
+          id="agentes"
+          eyebrow="Grafo dinámico de agentes"
+          title="Los agentes no siguen un flujo fijo"
+          intro="Cinco agentes especializados con topología mutable: ante un choque, abren aristas directas en tiempo real en lugar de esperar su turno."
+          tone="muted"
+        >
+          <AgentHypergraph />
+        </Section>
 
         {/* 1. La merma */}
         <Section
@@ -148,7 +198,7 @@ export default function Home() {
         </Section>
 
         {/* 4. Motor */}
-        <Section id="motor" eyebrow="04 · Predicción" title="El motor de predicción">
+        <Section id="motor" eyebrow="04 · Predicción" title="El motor de predicción" intro="Régimen de Markov en vivo (Estable / Volátil / Caótico), parámetro de Hurst y exponente de Lyapunov. Las ecuaciones completas están en el Anexo matemático.">
           <ul className="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {MODELS.map((m) => (
               <li key={m.name}>
@@ -187,31 +237,15 @@ export default function Home() {
         </Section>
 
         {/* 7. Ciberseguridad */}
-        <Section id="ciber" eyebrow="07 · Ciberseguridad" title="Blindar el dinero que se mueve" tone="muted">
-          <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
-            <Card>
-              <p className="text-sm text-zinc-500">Contexto de la conversación</p>
-              <p className="mt-2">
-                Un cliente de Tamaulipas sufrió un ataque (puerta trasera y rescate en bitcoin) con un proveedor anterior. Hoy hay 3 personas
-                enfocadas en ciberseguridad.
-              </p>
-              <div className="mt-3"><Tag kind="Estimado" label="Relato reportado" /></div>
-            </Card>
-            <ul className="grid gap-4 sm:grid-cols-3">
-              {[
-                ["Pruebas de penetración autorizadas", "Agentes que atacan solo la infraestructura propia, con permiso y alcance definido."],
-                ["Parchar puertas traseras", "Detección y cierre de accesos no autorizados antes de que se exploten."],
-                ["Respaldos sellados", "Copias inmutables y aisladas, para recuperar sin pagar rescates."],
-              ].map(([t, b]) => (
-                <li key={t}>
-                  <Card className="h-full">
-                    <p className="font-semibold">{t}</p>
-                    <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">{b}</p>
-                  </Card>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <Section id="ciber" eyebrow="07 · Ciberdefensa activa (A5)" title="Blindar el dinero que se mueve" tone="muted">
+          <Card className="mb-6">
+            <p className="text-sm text-zinc-500">Contexto de la conversación <Tag kind="Estimado" label="Relato reportado" /></p>
+            <p className="mt-2">
+              Un cliente de Tamaulipas sufrió un ataque (puerta trasera y rescate en bitcoin) con un proveedor anterior. Hoy hay 3 personas enfocadas en
+              ciberseguridad.
+            </p>
+          </Card>
+          <CyberDefense />
         </Section>
 
         {/* 8. Visión */}

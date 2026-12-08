@@ -40,9 +40,11 @@ interface AgentGraphProps {
   spawned: ReadonlySet<string>;
   done: ReadonlySet<string>;
   haltedAt?: string | null;
+  /** Nodos podados por la autoevolución (proveedores que no llegan a tiempo). */
+  pruned?: ReadonlySet<string>;
 }
 
-export function AgentGraph({ tree, spawned, done, haltedAt }: AgentGraphProps) {
+export function AgentGraph({ tree, spawned, done, haltedAt, pruned }: AgentGraphProps) {
   const { nodes, height } = useMemo(() => layout(tree), [tree]);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
   const width = PAD * 2 + (Math.max(...nodes.map((n) => n.depth)) + 1) * COL_W;
@@ -68,10 +70,11 @@ export function AgentGraph({ tree, spawned, done, haltedAt }: AgentGraphProps) {
           );
         })}
         {visible.map((n) => {
-          const finished = done.has(n.id);
-          const halted = haltedAt === n.id;
+          const cut = pruned?.has(n.id) ?? false;
+          const finished = done.has(n.id) && !cut;
+          const halted = haltedAt === n.id || cut;
           return (
-            <g key={n.id} className="anim-fade-up">
+            <g key={n.id} className="anim-fade-up" opacity={cut ? 0.6 : 1}>
               <title>{n.label}</title>
               <rect
                 x={n.x}
@@ -85,7 +88,7 @@ export function AgentGraph({ tree, spawned, done, haltedAt }: AgentGraphProps) {
                 className={finished ? "" : "anim-pulse"}
               />
               <text x={n.x + 10} y={n.y + 4} fontSize={10.5} fill={finished ? "#fff" : "currentColor"}>
-                {n.label.length > 36 ? `${n.label.slice(0, 35)}…` : n.label}
+                {cut ? `${n.label} · podado` : n.label.length > 36 ? `${n.label.slice(0, 35)}…` : n.label}
               </text>
               {finished && (
                 <text x={n.x + NODE_W - 16} y={n.y + 4} fontSize={11} fill="#19C37D" fontWeight={700}>
@@ -101,6 +104,7 @@ export function AgentGraph({ tree, spawned, done, haltedAt }: AgentGraphProps) {
         <li><span className="mr-1 inline-block h-2 w-2 rounded-full bg-kiilo" />Subagente</li>
         <li><span className="mr-1 inline-block h-2 w-2 rounded-full bg-pm-gold" />Tarea atómica</li>
         <li>✓ terminado · contorno pulsante = trabajando</li>
+        <li><span className="mr-1 inline-block h-2 w-2 rounded-full border border-red-500" />podado por autoevolución</li>
       </ul>
     </div>
   );

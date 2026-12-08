@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { markovStep, mulberry32, simulateFan, stationaryDistribution } from "@/shared/lib/fx";
 import { LineChart } from "@/shared/components/LineChart";
+import { estimateHurst, fbmPath, lyapunovLogistic } from "@/lib/quant";
 import { Tag } from "@/shared/components/Tag";
 
-const STATES = ["Estable", "Volátil", "Extremo"] as const;
+const STATES = ["Estable", "Volátil", "Caótico"] as const;
 /** Matriz de transición demostrativa (filas = estado actual). */
 const MATRIX = [
   [0.86, 0.12, 0.02],
@@ -19,6 +20,10 @@ const POS = [
   { x: 530, y: 150 },
 ];
 const TICK_MS = 1400;
+/** Parámetros de juguete por régimen: H de la volatilidad rugosa y r del mapa logístico. */
+const REGIME_H = [0.2, 0.12, 0.06];
+const REGIME_R = [2.8, 3.5, 3.9];
+const LYAPUNOV_CRITICAL = 0;
 
 export function MarkovEngine() {
   const [state, setState] = useState(0);
@@ -43,6 +48,11 @@ export function MarkovEngine() {
     return () => clearInterval(id);
   }, [running]);
 
+  const diagnostics = useMemo(
+    () => REGIME_H.map((h, i) => ({ hTrue: h, hEst: estimateHurst(fbmPath(h, 160, 7 + i)), lambda: lyapunovLogistic(REGIME_R[i]) })),
+    [],
+  );
+  const diag = diagnostics[state];
   const fans = useMemo(
     () => [30, 60, 90].map((d) => simulateFan({ spot: 19, vol: STATE_VOL[state], days: d, steps: 6, paths: 800, seed: 11 + d })),
     [state],
@@ -112,6 +122,23 @@ export function MarkovEngine() {
             </tbody>
           </table>
         </div>
+        <dl className="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+          <div className="rounded-lg border border-zinc-200 p-2 dark:border-zinc-800">
+            <dt className="text-zinc-500">Régimen</dt>
+            <dd className="font-mono text-sm font-semibold">{STATES[state]}</dd>
+          </div>
+          <div className="rounded-lg border border-zinc-200 p-2 dark:border-zinc-800">
+            <dt className="text-zinc-500">Hurst H estimado</dt>
+            <dd className="font-mono text-sm font-semibold">{diag.hEst.toFixed(3)}</dd>
+            <dd className="text-[10px] text-zinc-500">modelo H = {diag.hTrue}</dd>
+          </div>
+          <div className="rounded-lg border border-zinc-200 p-2 dark:border-zinc-800">
+            <dt className="text-zinc-500">Lyapunov λ_max</dt>
+            <dd className={`font-mono text-sm font-semibold ${diag.lambda > LYAPUNOV_CRITICAL ? "text-amber-500" : ""}`}>{diag.lambda.toFixed(3)}</dd>
+            <dd className="text-[10px] text-zinc-500">{diag.lambda > LYAPUNOV_CRITICAL ? "> λ_c: alerta" : "≤ λ_c: estable"}</dd>
+          </div>
+        </dl>
+        <p className="mt-2 text-[11px] text-zinc-500">H se estima por variograma sobre una trayectoria fraccional simulada; λ es exacto para un mapa logístico de juguete. No son estimaciones del USD/MXN real.</p>
         <div className="mt-4 flex items-center gap-3">
           <button
             type="button"

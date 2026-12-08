@@ -3,11 +3,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-pm-deep: #0b3d2e;
-  --color-pm-accent: #19c37d;
-  --color-pm-gold: #c8a24a;
-  --color-pm-ink: #0f1115;
-  --color-pm-paper: #f7f7f5;
+  --color-cobalt: #2563eb;
+  --color-pm-deep: #0f172a;
+  --color-pm-accent: #059669;
+  --color-pm-gold: #3b82f6;
+  --color-pm-ink: #0b1120;
+  --color-pm-paper: #f8fafc;
   --color-kiilo: #6b4eff;
   --color-kiilo-light: #a897ff;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

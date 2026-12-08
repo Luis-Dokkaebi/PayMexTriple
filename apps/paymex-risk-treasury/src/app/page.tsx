@@ -2,10 +2,12 @@ import { SiteHeader } from "@/shared/components/SiteHeader";
 import { Card, Section } from "@/shared/components/Section";
 import { LegalFooter } from "@/shared/components/LegalFooter";
 import { Tag } from "@/shared/components/Tag";
-import { HedgeCalculator } from "@/shared/components/HedgeCalculator";
 import { InterestForm } from "@/shared/components/InterestForm";
 import { fmtMXN, fmtRate, fmtUSD } from "@/shared/lib/format";
 import { AgentFlow } from "@/components/AgentFlow";
+import { AgentNetwork } from "@/components/AgentNetwork";
+import { InvoiceLab } from "@/components/InvoiceLab";
+import { Math, Theorem } from "@/shared/components/Math";
 import { INSTRUMENTS } from "@/components/Instruments";
 
 const NAV = [
@@ -63,7 +65,7 @@ export default function Home() {
       <main id="contenido">
         <section className="bg-pm-deep px-4 pb-24 pt-20 text-pm-paper">
           <div className="mx-auto max-w-6xl">
-            <span className="inline-block rounded-full bg-pm-gold px-3 py-1 text-xs font-semibold text-pm-ink">Nueva línea de producto propuesta</span>
+            <span className="inline-block rounded-full bg-cobalt px-3 py-1 text-xs font-semibold text-white">Nueva línea de producto propuesta · Powered by Kiilonova</span>
             <h1 className="mt-6 max-w-4xl text-balance text-4xl font-bold leading-tight sm:text-6xl">
               Vender es la mitad. Conservar el valor de lo que vendiste es la otra.
             </h1>
@@ -74,7 +76,18 @@ export default function Home() {
               <a href="#calculadora" className="rounded-xl bg-pm-accent px-6 py-3 font-semibold text-pm-ink hover:brightness-110">Calcula tu exposición</a>
               <a href="#producto" className="rounded-xl border border-pm-paper/40 px-6 py-3 font-semibold hover:bg-white/10">Ver cómo funciona</a>
             </div>
-            <p className="mt-10 max-w-xl text-sm text-pm-paper/70">Pay Mex <strong>orquesta</strong>: mide, compara y conecta. La institución autorizada <strong>asume el riesgo</strong>.</p>
+            <div className="mt-12 grid gap-4 md:grid-cols-[2fr_1fr]">
+              <p className="text-lg text-pm-paper/85">
+                Una operación de comercio internacional no es rentable cuando se firma la venta, sino cuando el dinero se liquida conservando su poder
+                adquisitivo. Pay Mex <strong>orquesta</strong>: mide, compara y conecta. La institución habilitada <strong>asume el riesgo</strong>.
+              </p>
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-4 font-mono text-sm">
+                <p className="text-xs text-pm-paper/60">Factura #EX-2026-89</p>
+                <p className="mt-1 text-lg">USD 250,000 · 60 días</p>
+                <p>TC actual 19.00 MXN/USD</p>
+                <a href="#calculadora" className="mt-2 inline-block text-pm-accent underline">Analizar exposición →</a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -157,7 +170,15 @@ export default function Home() {
         </Section>
 
         {/* 4 */}
-        <Section id="agentes" eyebrow="04" title="El flujo de los agentes (FX-00 → FX-10)" tone="muted">
+        <Section
+          id="agentes"
+          eyebrow="04"
+          title="Orquestador dinámico Kiilonova (FX-00 → FX-10)"
+          intro="No es una lista lineal: es un grafo de estado con memoria compartida. Ante una anomalía, los agentes abren aristas directas sin reiniciar el flujo."
+          tone="muted"
+        >
+          <AgentNetwork />
+          <h3 className="mb-4 mt-12 text-xl font-semibold">Funciones y permisos de cada agente</h3>
           <AgentFlow />
         </Section>
 
@@ -180,16 +201,16 @@ export default function Home() {
         {/* 6 */}
         <Section
           id="calculadora"
-          eyebrow="06 · Calculadora de decisión"
-          title="Costo de no cubrirse vs. forward vs. opción"
-          intro="Primas por Garman-Kohlhagen y escenarios Monte Carlo calculados en tu navegador. Cambia volatilidad o plazo: la opción se encarece con ambos."
+          eyebrow="06 · Caso de uso interactivo"
+          title="Tu factura: costo de no cubrirse vs. forward, opción, collar y factoraje"
+          intro="Primas por Garman-Kohlhagen, collar de costo cero, 4,000 escenarios Monte Carlo, VaR y CVaR calculados en tu navegador. Cambia volatilidad o plazo: la opción se encarece con ambos."
           tone="muted"
         >
-          <HedgeCalculator idPrefix="rt" />
+          <InvoiceLab />
         </Section>
 
         {/* 7 */}
-        <Section id="riesgo" eyebrow="07" title="¿Quién absorbe el riesgo?">
+        <Section id="riesgo" eyebrow="07" title="¿Quién absorbe el riesgo?" intro="Pay Mex orquesta; las instituciones habilitadas asumen el riesgo financiero. Sin garantías con balance propio.">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {ABSORBERS.map(([n, b]) => (
               <li key={n}>
@@ -265,20 +286,30 @@ export default function Home() {
         </Section>
 
         {/* 9 */}
-        <Section id="ciber" eyebrow="09" title="Ciberseguridad: tres capas">
+        <Section id="ciber" eyebrow="09" title="Monitor de ciberseguridad en 3 capas">
           <div className="grid gap-4 md:grid-cols-3">
             {[
-              ["Preventiva", "Inventario, identidades, mínimo privilegio, MFA, segmentación, gestión de vulnerabilidades."],
-              ["Recuperación", "Respaldos cifrados, inmutables y aislados; pruebas de restauración periódicas."],
-              ["Ejecución", "Revisión de código, monitoreo, detección de anomalías, gestión de secretos, auditoría de acciones de agentes."],
-            ].map(([t, b]) => (
-              <Card key={t}>
-                <p className="font-semibold">{t}</p>
-                <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">{b}</p>
+              ["Preventiva", [["MFA", "100 % de cuentas"], ["Privilegios mínimos", "revisados"], ["Segmentación", "activa"], ["Vulnerabilidades", "0 críticas abiertas"]]],
+              ["Recuperación", [["Respaldos cifrados", "diarios"], ["Inmutables y aislados", "sí"], ["Prueba de restauración", "mensual"]]],
+              ["Ejecución", [["Revisión de código", "obligatoria"], ["Detección de anomalías", "en línea"], ["Auditoría de agentes", "cada acción registrada"], ["Secretos", "en bóveda"]]],
+            ].map(([layer, checks]) => (
+              <Card key={layer as string}>
+                <p className="flex items-center gap-2 font-semibold">
+                  <span aria-hidden className="anim-pulse inline-block h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                  {layer as string}
+                </p>
+                <ul className="mt-3 space-y-1.5 text-sm">
+                  {(checks as string[][]).map(([k, v]) => (
+                    <li key={k} className="flex justify-between gap-2"><span className="text-zinc-600 dark:text-zinc-300">{k}</span><span className="font-mono text-xs">{v}</span></li>
+                  ))}
+                </ul>
               </Card>
             ))}
           </div>
-          <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-300">Los agentes corrigen vulnerabilidades solo bajo autorización y en entornos controlados.</p>
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-zinc-600 dark:text-zinc-300">
+            <Tag kind="Demostrativo" label="Estados objetivo del diseño" />
+            Los agentes corrigen vulnerabilidades solo bajo autorización y en entornos controlados.
+          </div>
         </Section>
 
         {/* 10 */}
@@ -311,8 +342,10 @@ export default function Home() {
         </Section>
 
         {/* 11 */}
-        <Section id="memorandum" eyebrow="11 · Para el inversionista" title="14. PAY MEX RISK: proteger el valor de cada operación">
-          <article className="max-w-3xl space-y-4 border-l-4 border-pm-deep pl-6 text-lg leading-relaxed dark:border-pm-accent">
+        <Section id="memorandum" eyebrow="11 · Anexo técnico / Tesis VC" title="14. PAY MEX RISK: proteger el valor de cada operación">
+          <details className="group rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+            <summary className="cursor-pointer font-semibold">Apartado 14 del memorándum del inversionista</summary>
+            <div className="mt-4"><article className="max-w-3xl space-y-4 border-l-4 border-pm-deep pl-6 text-lg leading-relaxed dark:border-pm-accent">
             <p>
               Las empresas mexicanas que importan y exportan venden hoy y cobran o pagan entre 30 y 90 días después. En ese intervalo, el
               movimiento del tipo de cambio puede borrar el margen de una operación completa. La mayoría no mide esa exposición y, por lo
@@ -332,7 +365,58 @@ export default function Home() {
               valor de lo que vende.»
             </blockquote>
           </article>
-          <p className="mt-4 text-xs text-zinc-500">Texto del apartado basado en la Opción B; validar con el memorándum final.</p>
+              <p className="mt-4 text-xs text-zinc-500">Texto del apartado basado en la Opción B; validar con el memorándum final.</p>
+            </div>
+          </details>
+          <details className="mt-4 rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+            <summary className="cursor-pointer font-semibold">Matriz matemática y formulaciones (B.1 – B.3)</summary>
+            <div className="mt-4 space-y-4">
+              <p className="text-sm text-zinc-600 dark:text-zinc-300">
+                Los fondos cuantitativos buscan maximizar el retorno esperado (alfa direccional). Una tesorería corporativa necesita minimizar el riesgo de
+                cola bajo incertidumbre: por eso se usan medidas coherentes de riesgo (Artzner et al.) en lugar de la varianza clásica.
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[560px] text-sm">
+                  <thead className="text-left text-xs uppercase text-zinc-500"><tr><th scope="col" className="py-1">Modelo</th><th scope="col">Agente</th><th scope="col">Uso</th></tr></thead>
+                  <tbody>
+                    {[
+                      ["HMM (3 regímenes)", "FX-04", "Estado estable / volátil / extremo"],
+                      ["GARCH(1,1)", "FX-04", "Volatilidad condicional"],
+                      ["Monte Carlo", "FX-04", "10,000 trayectorias en producción; 4,000 en esta demo"],
+                      ["VaR / CVaR", "FX-03 · FX-06", "Pérdida en cola"],
+                      ["Optimización estocástica", "FX-06", "Mezcla de coberturas por CVaR"],
+                      ["Bayesiano", "FX-05 · FX-08", "Escenarios macro y PD de contrapartes"],
+                    ].map(([m, a, u]) => (
+                      <tr key={m} className="border-t border-zinc-200 dark:border-zinc-800"><td className="py-1.5 font-mono">{m}</td><td className="font-mono">{a}</td><td>{u}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <Theorem
+                id="Teorema B.1"
+                title="Acotamiento de pérdida ante error de predicción"
+                definition={<>Pérdida neta del exportador con factura <Math tex="Q" /> USD: <Math tex={String.raw`L(\pi,S_T) = (S_0 - S_T)\,Q - \Psi(\pi,S_T)`} />.</>}
+                statement={String.raw`\sup_{\mathbb{P}^*\in\mathcal{P}} \mathbb{P}^*\Big(L(\pi,S_T) > (S_0-K)\,Q + c(\pi)\Big) = 0`}
+                application="FX-06 muestra que forward y put limitan la pérdida aunque el dólar termine en 17 o en 21 (tabla «La cobertura no depende de adivinar»)."
+                precision="la cota es cierta para forward y put comprados; supone que la contraparte cumple. El riesgo de incumplimiento lo vigila FX-08 (B.3)."
+              />
+              <Theorem
+                id="Teorema B.2"
+                title="Optimización bajo CVaR (Rockafellar-Uryasev)"
+                definition={<><Math tex={String.raw`\mathrm{CVaR}_\alpha(L) = \tfrac{1}{1-\alpha}\int_\alpha^1 \mathrm{VaR}_u(L)\,du`} /></>}
+                statement={String.raw`\min_{\pi\in\Pi,\;\zeta\in\mathbb{R}} \Big\{\zeta + \tfrac{1}{1-\alpha}\,\mathbb{E}\big[(L(\pi,S_T)-\zeta)^+\big]\Big\} \quad \text{s.a.}\quad c(\pi)\le B`}
+                application="La «mezcla óptima» de la calculadora minimiza CVaR 95 % con presupuesto de prima y línea de crédito para forwards."
+                precision="la demo resuelve el problema en una rejilla de 10 % con trayectorias lognormales; en producción se usaría GARCH-HMM y un solver lineal."
+              />
+              <Theorem
+                id="Teorema B.3"
+                title="Actualización bayesiana del riesgo de contraparte"
+                statement={String.raw`p(\theta_k\mid\mathcal{D}_t) \propto p(\mathcal{D}_t\mid\theta_k)\;p(\theta_k\mid\mathcal{D}_{t-1}), \qquad \mathrm{CVA}_k \approx \mathrm{LGD}_k\cdot \mathrm{PD}_k(T)\cdot \mathrm{EPE}`}
+                application="FX-08 bloquea cualquier cotización de FX-07 cuyo CVA supere el umbral de gobernanza, antes de comprometer fondos (ver la red de agentes)."
+                precision="prior Beta y evidencia demostrativos; el CVA usa una aproximación normal de la exposición esperada."
+              />
+            </div>
+          </details>
         </Section>
 
         {/* 12 */}

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface NavItem {
@@ -5,7 +6,7 @@ interface NavItem {
   label: string;
 }
 
-export function SiteHeader({ product, nav, badge }: { product: string; nav: NavItem[]; badge?: string }) {
+export function SiteHeader({ product, nav, badge, actions }: { product: string; nav: NavItem[]; badge?: string; actions?: ReactNode }) {
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-pm-paper/85 backdrop-blur dark:border-zinc-800 dark:bg-pm-ink/85">
       <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-black">
@@ -30,7 +31,8 @@ export function SiteHeader({ product, nav, badge }: { product: string; nav: NavI
             </a>
           ))}
         </nav>
-        <div className="ml-auto lg:ml-0">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          {actions}
           <ThemeToggle />
         </div>
       </div>

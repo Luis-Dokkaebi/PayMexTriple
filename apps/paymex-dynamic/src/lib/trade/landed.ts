@@ -11,7 +11,7 @@ export interface Supplier {
 }
 
 export interface FreightMode {
-  id: "maritimo" | "aereo";
+  id: "maritimo" | "aereo" | "terrestre";
   label: string;
   usdPerKg: number;
   transitDays: number;
@@ -25,6 +25,8 @@ export interface LandedInput {
   freight: FreightMode;
   tariffPct: number;
   fxRate: number;
+  /** Proveedor nacional: sin arancel, DTA, agente aduanal ni IVA de importación. */
+  domestic?: boolean;
 }
 
 export const DTA_PCT = 0.008;
@@ -51,11 +53,12 @@ export function landedCost(i: LandedInput): LandedCost {
   const freightUsd = i.kgPerUnit * i.qty * i.freight.usdPerKg;
   const insuranceUsd = goodsUsd * INSURANCE_PCT;
   const customsValueMxn = (goodsUsd + freightUsd + insuranceUsd) * i.fxRate;
-  const tariffMxn = customsValueMxn * i.tariffPct;
-  const dtaMxn = customsValueMxn * DTA_PCT;
-  const ivaMxn = (customsValueMxn + tariffMxn + dtaMxn) * IVA_PCT;
-  const totalMxn = customsValueMxn + tariffMxn + dtaMxn + BROKER_FEE_MXN;
-  return { goodsUsd, freightUsd, insuranceUsd, customsValueMxn, tariffMxn, dtaMxn, brokerMxn: BROKER_FEE_MXN, ivaMxn, totalMxn, perUnitMxn: totalMxn / i.qty };
+  const tariffMxn = i.domestic ? 0 : customsValueMxn * i.tariffPct;
+  const dtaMxn = i.domestic ? 0 : customsValueMxn * DTA_PCT;
+  const brokerMxn = i.domestic ? 0 : BROKER_FEE_MXN;
+  const ivaMxn = i.domestic ? 0 : (customsValueMxn + tariffMxn + dtaMxn) * IVA_PCT;
+  const totalMxn = customsValueMxn + tariffMxn + dtaMxn + brokerMxn;
+  return { goodsUsd, freightUsd, insuranceUsd, customsValueMxn, tariffMxn, dtaMxn, brokerMxn, ivaMxn, totalMxn, perUnitMxn: totalMxn / i.qty };
 }
 
 /** Margen bruto sobre precio de venta sin IVA. */

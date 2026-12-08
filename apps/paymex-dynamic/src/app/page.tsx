@@ -5,13 +5,14 @@ import { Tag } from "@/shared/components/Tag";
 import { InterestForm } from "@/shared/components/InterestForm";
 import { DynamicDemo } from "@/components/DynamicDemo";
 import { PitchCarousel } from "@/components/PitchCarousel";
+import { KiilonovaAnnex } from "@/components/KiilonovaAnnex";
+import { ModalButton } from "@/shared/components/ModalButton";
 import { OpenDecision } from "@/components/OpenDecision";
 
 const NAV = [
   { href: "#demo", label: "Demo" },
   { href: "#saas", label: "Del SaaS" },
   { href: "#principios", label: "Principios" },
-  { href: "#pitch", label: "Pitch" },
   { href: "#decision", label: "Decisión" },
 ];
 
@@ -54,7 +55,16 @@ const NOT_PROMISED = ["Fondo de cobertura propio", "Seguro universal", "Trading 
 export default function Home() {
   return (
     <>
-      <SiteHeader product="Dynamic" nav={NAV} badge="Powered by Kiilonova" />
+      <SiteHeader
+        product="Dynamic"
+        nav={NAV}
+        badge="Powered by Kiilonova"
+        actions={
+          <ModalButton label="Modo Inversionista (Pitch 5 Slides)" title="Modo Inversionista · Pitch en 5 diapositivas" wide className="rounded-full border border-kiilo px-3 py-1.5 text-xs font-semibold text-kiilo hover:bg-kiilo/10 sm:text-sm dark:text-kiilo-light">
+            <PitchCarousel />
+          </ModalButton>
+        }
+      />
       <main id="contenido">
         <DynamicDemo />
 
@@ -151,13 +161,9 @@ export default function Home() {
           </ul>
         </Section>
 
-        <Section id="pitch" eyebrow="07" title="Pitch en 5 diapositivas" tone="muted">
-          <PitchCarousel />
-        </Section>
-
-        <Section id="anexo" eyebrow="08" title="Anexo técnico">
+        <Section id="anexo" eyebrow="07" title="Anexo técnico">
           <details className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-            <summary className="cursor-pointer font-semibold">Ver anexo técnico (fuera del centro del pitch)</summary>
+            <summary className="cursor-pointer font-semibold">Ver modelos (fuera del centro del pitch)</summary>
             <dl className="mt-4 grid gap-3 md:grid-cols-2">
               {ANNEX.map(([t, b]) => (
                 <div key={t} className="rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
@@ -169,7 +175,7 @@ export default function Home() {
           </details>
         </Section>
 
-        <Section id="no" eyebrow="09" title="Lo que NO prometemos" tone="muted">
+        <Section id="no" eyebrow="08" title="Lo que NO prometemos" tone="muted">
           <ul className="flex flex-wrap gap-3">
             {NOT_PROMISED.map((x) => (
               <li key={x} className="rounded-full border border-red-300 px-4 py-2 text-sm line-through decoration-red-500 dark:border-red-800">{x}</li>
@@ -178,7 +184,7 @@ export default function Home() {
           <p className="mt-6 text-xl font-semibold">«Nuestro valor es identificar señales, comparar alternativas y reducir errores de decisión.»</p>
         </Section>
 
-        <Section id="decision" eyebrow="10" title="Decisión abierta">
+        <Section id="decision" eyebrow="09" title="Decisión abierta">
           <OpenDecision />
         </Section>
 
@@ -195,6 +201,9 @@ export default function Home() {
           Todo el demo usa datos semilla <Tag kind="Demostrativo" />. Las tendencias, proveedores, precios y aranceles son ilustrativos y deben
           verificarse antes de cualquier decisión.
         </p>
+        <ModalButton label="Anexo Científico Kiilonova" title="Anexo Científico Kiilonova" wide className="mt-2 text-sm text-kiilo-light underline hover:text-white">
+          <KiilonovaAnnex />
+        </ModalButton>
       </LegalFooter>
     </>
   );

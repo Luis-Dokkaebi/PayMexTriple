@@ -97,7 +97,7 @@ export function buildIntentTree(product: string): AgentSpec {
         label: "Orquestador B · Global Sourcing",
         kind: "orchestrator",
         children: [
-          { id: "B1", label: "Fabricantes", kind: "agent", children: [t("B1a", "Asia"), t("B1b", "Europa"), t("B1c", "Sudamérica")] },
+          { id: "B1", label: "Proveedores", kind: "agent", children: [t("B1a", "China"), t("B1b", "Turquía"), t("B1c", "Brasil"), t("B1d", "México")] },
           { id: "B2", label: "MOQ y calidad", kind: "agent" },
           { id: "B3", label: "Logística", kind: "agent", children: [t("B3a", "Marítimo"), t("B3b", "Aéreo")] },
           { id: "B4", label: "Aduanas e impuestos", kind: "agent" },

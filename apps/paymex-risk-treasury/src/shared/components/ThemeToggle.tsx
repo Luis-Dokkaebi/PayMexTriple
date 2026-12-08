@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { THEME_STORAGE_KEY } from "../lib/theme";
 
-const STORAGE_KEY = "pm-theme";
-
-/** Script inline para aplicar el tema antes del primer pintado (evita parpadeo). */
-export const themeInitScript = `(() => {try {var t = localStorage.getItem("${STORAGE_KEY}");var d = t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark", d);} catch (e) {}})();`;
+const STORAGE_KEY = THEME_STORAGE_KEY;
 
 export function ThemeToggle() {
   const [dark, setDark] = useState<boolean | null>(null);

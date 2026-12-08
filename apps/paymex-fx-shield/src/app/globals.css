@@ -3,10 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-pm-deep: #0b3d2e;
-  --color-pm-accent: #19c37d;
-  --color-pm-gold: #c8a24a;
-  --color-pm-ink: #0f1115;
+  --color-pm-deep: #06281f;
+  --color-pm-accent: #10b981;
+  --color-pm-gold: #f59e0b;
+  --color-pm-ink: #0a0c10;
   --color-pm-paper: #f7f7f5;
   --color-kiilo: #6b4eff;
   --color-kiilo-light: #a897ff;
