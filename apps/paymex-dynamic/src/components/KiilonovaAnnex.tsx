@@ -1,3 +1,4 @@
+import { HypothesisThesis } from "@/shared/components/HypothesisThesis";
 import { Math, Theorem } from "@/shared/components/Math";
 
 const MODELS = [
@@ -13,6 +14,21 @@ const MODELS = [
 export function KiilonovaAnnex() {
   return (
     <div className="space-y-5 text-sm">
+      <HypothesisThesis
+        status="Simulado"
+        theorems="Teoremas C.1 – C.3 y retraso logístico como tiempo de paro τ"
+        problem={{
+          hypothesis:
+            "Una pyme que quiere importar para una temporada decide qué vender, a quién comprar y cuándo pagar con información dispersa; cada decisión aislada se ve bien y juntas destruyen el margen.",
+          thesis: "El margen no se pierde en un paso: se pierde en las aristas entre demanda, abasto, logística y tipo de cambio que nadie conecta.",
+        }}
+        solution={{
+          hypothesis:
+            "Si orquestadores semánticos se pasan preguntas explícitas (¿llega antes del 15 dic?, ¿cuánto USD y a qué plazo?) y podan las opciones que violan restricciones, la decisión conjunta mejora.",
+          thesis:
+            "Un grafo de agentes con transporte óptimo, poda temporal y cobertura integrada en el costo puesto convierte una apuesta en una operación con margen neto medible, versionada y aprobada por una persona.",
+        }}
+      />
       <p className="text-zinc-600 dark:text-zinc-300">
         Tres capas matemáticas sostienen el software dinámico: <strong>a quién comprar</strong> (transporte óptimo), <strong>cuándo dejar de pensar</strong>{" "}
         (punto fijo semántico) y <strong>cuánto puede costar el dinero</strong> (HMM, GARCH y CVaR).
@@ -50,6 +66,14 @@ export function KiilonovaAnnex() {
         application="Cada subagente refina la intención («botas» → «bota alta de piel sintética, temporada nov–feb») hasta que el cambio es menor que ε."
         precision="que los agentes de lenguaje sean una contracción es una hipótesis de diseño, no un hecho probado. Por eso el sistema impone un presupuesto de profundidad, nodos y costo que detiene la recursión aunque no converja."
       />
+      <div className="space-y-2">
+        <p className="font-semibold">Retraso logístico como tiempo de paro</p>
+        <Math block tex={String.raw`\tau = T + D,\quad D = \begin{cases} 0 & 1-p \\ \mathrm{Exp}(\bar d) & p \end{cases}, \qquad L_\tau = (S_\tau - S_0)\,Q, \qquad P(\tau > t_{\text{corte}}) = p\,e^{-h/\bar d}`} />
+        <p className="text-zinc-600 dark:text-zinc-300">
+          El pago vence al recibir la mercancía. Un forward a <Math tex="T" /> deja descubierto el tramo <Math tex={String.raw`(T, \tau]`} />; la arista B → Risk lo
+          extiende a <Math tex={String.raw`\tau_{95}`} /> y verifica margen, llegada y riesgo residual antes de promover la nueva política.
+        </p>
+      </div>
       <Theorem
         id="Teorema C.3"
         title="Margen neto inmune al tipo de cambio"

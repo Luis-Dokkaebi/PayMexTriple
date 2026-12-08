@@ -144,7 +144,8 @@ export function InvoiceLab() {
                 </p>
               </div>
               <div className="rounded-2xl border-2 border-pm-accent/50 p-4">
-                <p className="text-sm font-semibold">La cobertura no depende de adivinar (Teorema B.1)</p>
+                <p className="text-xs italic text-zinc-600 dark:text-zinc-300">Una cobertura real funciona incluso si nuestra predicción falla.</p>
+                <p className="mt-1 text-sm font-semibold">La cobertura no depende de adivinar (Teorema B.1)</p>
                 <div className="mt-2 overflow-x-auto">
                   <table className="w-full min-w-[480px] text-sm">
                     <thead className="text-left text-xs uppercase text-zinc-500">

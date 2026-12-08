@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ASSETS, DEFAULT_SYNTHETIC, LEG_LABELS, synthCurve, syntheticHedge, type AssetId, type LegId, type SyntheticInput } from "@/lib/quant";
+import { actuarialLab, ASSETS, DEFAULT_SYNTHETIC, evolvedWeights, evolveOnCorrelationBreak, LEG_LABELS, POLICY_V1, synthCurve, syntheticHedge, type AssetId, type LegId, type SyntheticInput } from "@/lib/quant";
+import { EvolutionTrace } from "@/shared/components/EvolutionTrace";
 import { fmtMXN, fmtRate, fmtUSD } from "@/shared/lib/format";
 import { Segmented } from "@/shared/components/Field";
 import { LineChart } from "@/shared/components/LineChart";
@@ -42,7 +43,23 @@ export function QuantSimulator() {
   const set = <K extends keyof SyntheticInput>(k: K, v: SyntheticInput[K]) => setInput((p) => ({ ...p, [k]: v }));
   const toggleLeg = (leg: LegId) => setInput((p) => ({ ...p, legs: { ...p.legs, [leg]: !p.legs[leg] } }));
 
+  const [version, setVersion] = useState("v1.0");
+  const [tampered, setTampered] = useState(false);
   const r = useMemo(() => syntheticHedge(input), [input]);
+  const lab = useMemo(() => actuarialLab(input), [input]);
+  const cycle = useMemo(() => evolveOnCorrelationBreak(input, version, !tampered), [input, version, tampered]);
+  const evolved = input.policyWeights !== undefined;
+
+  function adopt() {
+    if (!cycle?.allPass) return;
+    setInput((p) => ({ ...p, policyWeights: evolvedWeights(p.policyWeights ?? POLICY_V1) }));
+    setVersion(cycle.to);
+  }
+
+  function rollback() {
+    setInput((p) => ({ ...p, policyWeights: undefined }));
+    setVersion("v1.0");
+  }
   const curve = useMemo(() => synthCurve(input, CURVE_LO, CURVE_HI), [input]);
   const mirrored = +(2 * input.s0 - 17).toFixed(2);
 
@@ -80,7 +97,14 @@ export function QuantSimulator() {
         </fieldset>
         <Slider id="q-ratio" label="Proporción cubierta" value={input.hedgeRatio} min={0} max={1.5} step={0.05} display={`${Math.round(input.hedgeRatio * 100)} %`} onChange={(v) => set("hedgeRatio", v)} />
         <Slider id="q-corr" label="Correlación que se cumple" value={input.correlationRealized} min={0} max={1} step={0.05} display={`${Math.round(input.correlationRealized * 100)} %`} onChange={(v) => set("correlationRealized", v)} />
-        <Tag kind="Demostrativo" />
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={tampered} onChange={(e) => setTampered(e.target.checked)} className="h-4 w-4 accent-red-500" />
+          Simular respaldo alterado (A5 detecta huella SHA-256 distinta)
+        </label>
+        <div className="flex flex-wrap gap-1">
+          <Tag kind="Escenario simulado" />
+          <Tag kind="Modelo Kiilonova" />
+        </div>
       </form>
 
       <div className="min-w-0 space-y-5" aria-live="polite">
@@ -124,6 +148,23 @@ export function QuantSimulator() {
           </table>
         </div>
 
+        <ActuarialPanel lab={lab} etfActive={input.legs.inverseEtf} />
+
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="rounded-full bg-violet-600 px-2 py-0.5 font-mono text-xs text-white">Política activa {version}</span>
+            {evolved && (
+              <button type="button" onClick={rollback} className="rounded-full border border-zinc-400 px-3 py-1 text-xs">Revertir a v1.0</button>
+            )}
+          </div>
+          <EvolutionTrace cycle={cycle} idle={evolved ? `Política ${version} activa: commodity 0 %, permuta reforzada. Sin nuevas desviaciones.` : `Sin desviaciones. Baja la correlación por debajo de 60 % para ver el ciclo recursivo.`} />
+          {cycle?.allPass && (
+            <button type="button" onClick={adopt} className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500">
+              Aprobar y activar {cycle.to} (persona)
+            </button>
+          )}
+        </div>
+
         <LineChart
           title="Valor al vencimiento: sin cobertura vs. con motor cuantitativo"
           description="MXN recibidos según el tipo de cambio al vencimiento, con y sin la estrategia sintética."
@@ -142,6 +183,50 @@ export function QuantSimulator() {
           por rebalanceo diario. La pata de commodity solo protege si la correlación se cumple: muévela a 0 % para verlo.
         </p>
       </div>
+    </div>
+  );
+}
+
+function ActuarialPanel({ lab, etfActive }: { lab: ReturnType<typeof actuarialLab>; etfActive: boolean }) {
+  const pct = (x: number) => `${(x * 100).toFixed(1)} %`;
+  return (
+    <section aria-labelledby="actuarial-title" className="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 id="actuarial-title" className="font-semibold">Riesgo base y solvencia · laboratorio actuarial</h3>
+        <Tag kind="Modelo Kiilonova" />
+      </div>
+      {etfActive && (
+        <p role="note" className="mt-3 rounded-lg border border-amber-500/60 bg-amber-500/10 p-2 text-sm">
+          Costo de arrastre al activar el ETF inverso: <strong className="font-mono">−{fmtMXN(lab.etfDragMxn)}</strong> (−½·L(L−1)·σ²·t con L = −1). El rebalanceo
+          diario erosiona la pata aunque el pronóstico acierte.
+        </p>
+      )}
+      <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
+        <Metric label="Riesgo base ε (residuo / exposición)" value={pct(lab.basis.ratio)} hint={`Efectividad de cobertura ${pct(Math.max(0, lab.basis.effectiveness))}`} />
+        <Metric label="Probabilidad de quedar bajo lo pactado" value={pct(lab.shortfallProb)} hint="2,000 escenarios Monte Carlo" />
+        <Metric label="Déficit esperado E[L]" value={fmtMXN(lab.expectedShortfallMxn)} hint={`Prima equivalente P = (1+θ)E[L] = ${fmtMXN(lab.premiumMxn)}`} />
+        <Metric
+          label={`Reserva de solvencia (ψ(u) ≤ ${pct(lab.ruinTarget)})`}
+          value={lab.reserveMxn > 0 ? fmtMXN(lab.reserveMxn) : "No requerida"}
+          hint={Number.isFinite(lab.adjustmentR) ? `Cramér-Lundberg: u = −ln ε / R, R = ${lab.adjustmentR.toExponential(2)}` : "Sin déficit simulado"}
+        />
+        <Metric label="Recargo de seguridad θ" value={pct(lab.theta)} hint="Principio de equivalencia actuarial" />
+        <Metric label="Desviación residual" value={fmtMXN(lab.basis.residualStd)} hint={`vs. ${fmtMXN(lab.basis.exposureStd)} sin cobertura`} />
+      </dl>
+      <p className="mt-3 text-xs text-zinc-500">
+        Laboratorio cuantitativo de cobertura sintética, no una póliza: la reserva supone déficits exponenciales con media empírica y es una cota de
+        Lundberg, no una garantía regulatoria (CNSF/CNBV).
+      </p>
+    </section>
+  );
+}
+
+function Metric({ label, value, hint }: { label: string; value: string; hint: string }) {
+  return (
+    <div className="rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900">
+      <dt className="text-xs text-zinc-500">{label}</dt>
+      <dd className="mt-1 font-mono text-base font-semibold">{value}</dd>
+      <dd className="text-[11px] text-zinc-500">{hint}</dd>
     </div>
   );
 }

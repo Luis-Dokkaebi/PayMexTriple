@@ -47,8 +47,8 @@ export function CheckoutFlow() {
           <label className="flex items-start gap-3 rounded-xl border-2 border-pm-accent p-3">
             <input type="checkbox" checked={insured} onChange={(e) => setInsured(e.target.checked)} className="mt-1 h-4 w-4 accent-pm-deep" />
             <span>
-              <span className="block font-semibold">Asegura que el precio no cambie</span>
-              <span className="text-sm text-zinc-600 dark:text-zinc-300">Pay Mex FX Shield conserva tu valor pactado.</span>
+              <span className="block font-semibold">Protege el precio con cobertura sintética</span>
+              <span className="text-sm text-zinc-600 dark:text-zinc-300">Pay Mex FX Shield busca conservar tu valor pactado; el riesgo base se muestra en la Tarjeta del Uno.</span>
             </span>
           </label>
           {insured && (
@@ -67,7 +67,7 @@ export function CheckoutFlow() {
           <dl className="space-y-1 text-sm">
             <div className="flex justify-between"><dt>Valor pactado</dt><dd className="font-mono">{fmtMXN(q.agreedMxn)}</dd></div>
             {insured && <div className="flex justify-between"><dt>Prima</dt><dd className="font-mono">{fmtMXN(q.premiumMxn)}</dd></div>}
-            <div className="flex justify-between border-t border-zinc-200 pt-1 font-semibold dark:border-zinc-700"><dt>Recibes garantizado</dt><dd className="font-mono">{insured ? fmtMXN(q.protectedMxn) : "Sin garantía"}</dd></div>
+            <div className="flex justify-between border-t border-zinc-200 pt-1 font-semibold dark:border-zinc-700"><dt>Valor protegido (escenario)</dt><dd className="font-mono">{insured ? fmtMXN(q.protectedMxn) : "Sin protección"}</dd></div>
           </dl>
           <button type="button" onClick={() => setStep("done")} className="w-full rounded-xl bg-pm-deep py-3 font-semibold text-white hover:bg-pm-deep/90">
             Confirmar

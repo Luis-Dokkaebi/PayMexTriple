@@ -8,10 +8,12 @@ interface ModalProps {
   title: string;
   children: ReactNode;
   wide?: boolean;
+  /** Tarjeta lateral (drawer) en lugar de diálogo centrado. */
+  side?: boolean;
 }
 
 /** Diálogo modal accesible: Escape cierra, foco al abrir y al cerrar regresa al disparador. */
-export function Modal({ open, onClose, title, children, wide = false }: ModalProps) {
+export function Modal({ open, onClose, title, children, wide = false, side = false }: ModalProps) {
   const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -31,14 +33,19 @@ export function Modal({ open, onClose, title, children, wide = false }: ModalPro
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-3 backdrop-blur-sm sm:p-8" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div
+      className={`fixed inset-0 z-50 flex overflow-y-auto bg-black/60 backdrop-blur-sm ${side ? "justify-end" : "items-start justify-center p-3 sm:p-8"}`}
+      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+    >
       <div
         ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={`anim-fade-up relative w-full ${wide ? "max-w-6xl" : "max-w-3xl"} rounded-3xl bg-pm-paper p-5 text-pm-ink shadow-2xl outline-none sm:p-8 dark:bg-zinc-950 dark:text-pm-paper`}
+        className={`anim-fade-up relative w-full bg-pm-paper p-5 text-pm-ink shadow-2xl outline-none sm:p-8 dark:bg-zinc-950 dark:text-pm-paper ${
+          side ? "min-h-full max-w-md" : `${wide ? "max-w-6xl" : "max-w-3xl"} rounded-3xl`
+        }`}
       >
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 className="text-xl font-semibold sm:text-2xl">{title}</h2>

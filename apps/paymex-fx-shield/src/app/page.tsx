@@ -13,12 +13,14 @@ import { AgentHypergraph } from "@/components/AgentHypergraph";
 import { CyberDefense } from "@/components/CyberDefense";
 import { MathAnnex } from "@/components/MathAnnex";
 import { ModalButton } from "@/shared/components/ModalButton";
+import { ExecHeader } from "@/shared/components/ExecHeader";
+import { MaturityLadder } from "@/shared/components/MaturityLadder";
 
 const NAV = [
   { href: "#tarjeta", label: "Tarjeta del Uno" },
   { href: "#agentes", label: "Agentes" },
   { href: "#motor", label: "Regímenes" },
-  { href: "#simulador", label: "Seguro" },
+  { href: "#simulador", label: "Cobertura" },
   { href: "#ciber", label: "Ciberdefensa" },
 ];
 
@@ -47,7 +49,7 @@ export default function Home() {
       <SiteHeader
         product="FX Shield"
         nav={NAV}
-        badge="Motor cuantitativo · idea original"
+        badge="R&D cuantitativo · cobertura sintética y estrés extremo"
         actions={
           <ModalButton label="Anexo matemático" title="Anexo Matemático Cuantitativo" wide className="hidden rounded-full border border-amber-500 px-3 py-1.5 text-sm text-amber-700 hover:bg-amber-500/10 sm:inline dark:text-amber-300">
             <MathAnnex />
@@ -59,13 +61,13 @@ export default function Home() {
         <section className="relative overflow-hidden bg-pm-deep px-4 pb-24 pt-20 text-pm-paper">
           <HeroGlyph />
           <div className="relative mx-auto max-w-6xl">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-pm-gold">Pay Mex FX Shield · Motor cuantitativo de cobertura autofinanciable y ciberdefensa activa</p>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-pm-gold">Pay Mex FX Shield · Motor de cobertura sintética y estrés extremo · ciberdefensa activa</p>
             <h1 className="mt-4 max-w-4xl text-balance text-4xl font-bold leading-tight sm:text-6xl">
               Vendiste en dólares. Cobras en 60 días. ¿Cuánto vale tu dinero cuando llega?
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-pm-paper/85">
-              Ningún importador ni exportador se está protegiendo. El dinero se les sale como agua. Pay Mex FX Shield te devuelve lo
-              que pactaste, sin importar a dónde se mueva el tipo de cambio.
+              Ningún importador ni exportador se está protegiendo. El dinero se les sale como agua. FX Shield es el laboratorio cuantitativo de
+              Pay Mex: cobertura sintética dinámica con monitoreo de riesgo base y reserva de solvencia calculada por Cramér-Lundberg.
             </p>
             <div className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-white/15 bg-black/20 p-4">
@@ -83,7 +85,7 @@ export default function Home() {
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#tarjeta" className="rounded-xl bg-pm-accent px-6 py-3 font-semibold text-pm-ink hover:brightness-110">Ver el motor en acción</a>
-              <a href="#simulador" className="rounded-xl border border-pm-paper/40 px-6 py-3 font-semibold hover:bg-white/10">Asegura mi operación</a>
+              <a href="#simulador" className="rounded-xl border border-pm-paper/40 px-6 py-3 font-semibold hover:bg-white/10">Simula mi cobertura</a>
               <a href="#riesgo" className="rounded-xl border border-pm-paper/40 px-6 py-3 font-semibold hover:bg-white/10">Cómo funciona</a>
             </div>
           </div>
@@ -94,8 +96,13 @@ export default function Home() {
           id="tarjeta"
           eyebrow="Motor cuantitativo"
           title="La Tarjeta del Uno Financiera"
-          intro="Mueve cualquier control: el motor recalcula al instante cuánto pierdes sin cobertura y cuánto conservas con la estrategia sintética (permuta, ETF inverso y commodity)."
+          intro="Mueve cualquier control: el motor recalcula al instante cuánto pierdes sin cobertura, cuánto conservas con la estrategia sintética y qué riesgo base queda."
         >
+          <ExecHeader
+            problem="Mientras esperas 30, 60 o 90 días a que caiga el dinero, la volatilidad del tipo de cambio y el caos geopolítico se comen el margen de tu operación."
+            solution="Pay Mex detecta cambios de régimen y arma una defensa sintética de 3 patas, controlada por agentes que abren rutas nuevas ante choques y sellan la integridad de los respaldos."
+            feynman={<FeynmanA />}
+          />
           <QuantSimulator />
         </Section>
 
@@ -213,14 +220,17 @@ export default function Home() {
         </Section>
 
         {/* 5. Producto */}
-        <Section id="producto" eyebrow="05 · El producto" title="El seguro Pay Mex" tone="muted">
+        <Section id="producto" eyebrow="05 · El producto" title="Cobertura sintética dinámica en el checkout" tone="muted">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div className="space-y-5 text-lg">
               <p>
-                Dentro del checkout de Pay Mex: el cliente dice «sí, lo compro» → aparece <strong>«Asegura que el precio no cambie»</strong> →
+                Dentro del checkout de Pay Mex: el cliente dice «sí, lo compro» → aparece <strong>«Protege el precio con cobertura sintética»</strong> →
                 elige plazo 30 / 60 / 90 días → paga una prima.
               </p>
-              <p>«Nosotros te devolvemos el monto total, aunque el peso suba, baje o haya flujo.»</p>
+              <p>
+                Cobertura sintética dinámica con monitoreo de riesgo base y reserva de solvencia calculada por Cramér-Lundberg. No es una póliza: la
+                ejecuta una institución habilitada.
+              </p>
               <p className="text-base text-zinc-600 dark:text-zinc-300">
                 Aplica a <strong>exportadores</strong> (riesgo: el dólar baja y reciben menos pesos) e <strong>importadores</strong> (riesgo
                 inverso: el dólar sube y su costo aumenta).
@@ -245,6 +255,10 @@ export default function Home() {
               ciberseguridad.
             </p>
           </Card>
+          <blockquote className="mb-6 border-l-4 border-pm-accent pl-4 text-lg font-semibold">
+            «Un agente que mueve o recomienda millones en divisas es un blanco financiero. Sin integridad criptográfica (SHA-256) y permisos
+            restringidos, el modelo matemático no sirve de nada.»
+          </blockquote>
           <CyberDefense />
         </Section>
 
@@ -289,11 +303,12 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <MaturityLadder current="A" />
       </main>
       <LegalFooter poweredBy={false}>
         <p className="text-zinc-400">
-          FX Shield presenta la tesis original: Pay Mex garantiza el valor y se cubre con posiciones propias. Esto requeriría licencias de
-          seguro y/o derivados; riesgo regulatorio alto.
+          FX Shield es un laboratorio cuantitativo (R&D): cobertura sintética con riesgo base y reserva de solvencia explícitos. Una oferta en
+          vivo con posiciones propias requeriría licencias de seguro y/o derivados y reservas reguladas.
         </p>
       </LegalFooter>
     </>
@@ -308,5 +323,30 @@ function HeroGlyph() {
       <text x="470" y="70" fill="#19C37D" fontSize="18" fontFamily="monospace">19.00</text>
       <text x="520" y="250" fill="#C8A24A" fontSize="18" fontFamily="monospace">16.00</text>
     </svg>
+  );
+}
+
+function FeynmanA() {
+  return (
+    <>
+      <p>
+        Imagina que vendes aguacates o acero y te dicen: «Te pago en 60 días, pero en cubetas de agua que vas a cargar por un camino empedrado». Hoy tu
+        cubeta vale 19.60 pesos por litro; si en el camino se sacude el mercado y el dólar cae a 17, llegas a casa con mucho menos, aunque hayas vendido
+        increíble.
+      </p>
+      <p>
+        <strong>Pay Mex</strong> no reza para que no haya baches ni adivina el futuro. Construye un <strong>contrapeso</strong>, como las poleas de un
+        elevador: si el dólar cae por un lado, el contrapeso (un acuerdo de intercambio, una posición inversa y el precio de tu propio producto) sube
+        por el otro.
+      </p>
+      <p>
+        Unos vigilantes digitales miden qué tan violento está el temblor. Si detectan un sacudón, se hablan al instante, preparan el ajuste de las
+        poleas y le ponen un sello digital (SHA-256) a tu caja fuerte. Una persona aprueba antes de mover dinero.
+      </p>
+      <p>
+        Y te dicen la verdad: el contrapeso no es perfecto. Pay Mex te muestra cuánto se le escapa (el «riesgo base») y cuánta reserva haría falta
+        para aguantar los peores casos. Tu cubeta llega mucho más llena que sin contrapeso, y sabes exactamente cuánto podría faltar.
+      </p>
+    </>
   );
 }

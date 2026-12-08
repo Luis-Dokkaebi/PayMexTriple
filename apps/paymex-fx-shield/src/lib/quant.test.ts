@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { DEFAULT_SYNTHETIC, estimateHurst, fbmPath, legWeights, lyapunovLogistic, synthCurve, syntheticHedge } from "./quant";
+import { actuarialLab, DEFAULT_SYNTHETIC, estimateHurst, evolvedWeights, evolveOnCorrelationBreak, fbmPath, legWeights, lyapunovLogistic, synthCurve, syntheticHedge } from "./quant";
 
 const base = { ...DEFAULT_SYNTHETIC, legs: { ...DEFAULT_SYNTHETIC.legs } };
 
@@ -71,5 +71,49 @@ describe("Hurst and Lyapunov", () => {
   test("logistic map is stable at r=2.8 and chaotic at r=3.9", () => {
     expect(lyapunovLogistic(2.8)).toBeLessThan(0);
     expect(lyapunovLogistic(3.9)).toBeGreaterThan(0.3);
+  });
+});
+
+describe("actuarialLab", () => {
+  test("a full swap hedge has near-zero basis risk and no reserve need", () => {
+    const lab = actuarialLab({ ...DEFAULT_SYNTHETIC, legs: { swap: true, inverseEtf: false, commodity: false } });
+    expect(lab.basis.ratio).toBeLessThan(0.01);
+    expect(lab.etfDragMxn).toBe(0);
+  });
+
+  test("broken correlation raises basis risk and the solvency reserve", () => {
+    const ok = actuarialLab(DEFAULT_SYNTHETIC);
+    const broken = actuarialLab({ ...DEFAULT_SYNTHETIC, correlationRealized: 0.2 });
+    expect(broken.basis.ratio).toBeGreaterThan(ok.basis.ratio);
+    expect(broken.expectedShortfallMxn).toBeGreaterThanOrEqual(ok.expectedShortfallMxn);
+  });
+
+  test("ETF drag equals weight × notional × σ²t", () => {
+    const lab = actuarialLab(DEFAULT_SYNTHETIC);
+    expect(lab.etfDragMxn).toBeCloseTo(0.3 * 1_000_000 * 19.6 * 0.12 ** 2 * (60 / 365), 4);
+  });
+
+  test("premium follows the equivalence principle with 20 % loading", () => {
+    const lab = actuarialLab({ ...DEFAULT_SYNTHETIC, correlationRealized: 0.2 });
+    expect(lab.premiumMxn).toBeCloseTo(1.2 * lab.expectedShortfallMxn, 6);
+  });
+});
+
+describe("evolveOnCorrelationBreak", () => {
+  test("does nothing while correlation holds", () => {
+    expect(evolveOnCorrelationBreak(DEFAULT_SYNTHETIC, "v1.0", true)).toBeNull();
+  });
+
+  test("moves commodity weight to the swap and promotes when invariants pass", () => {
+    const cycle = evolveOnCorrelationBreak({ ...DEFAULT_SYNTHETIC, correlationRealized: 0.3 }, "v1.0", true);
+    expect(cycle?.allPass).toBe(true);
+    expect(cycle?.to).toBe("v1.1");
+    expect(evolvedWeights()).toEqual({ swap: 0.7, inverseEtf: 0.3, commodity: 0 });
+  });
+
+  test("rejects the mutation when backup integrity fails", () => {
+    const cycle = evolveOnCorrelationBreak({ ...DEFAULT_SYNTHETIC, correlationRealized: 0.3 }, "v1.0", false);
+    expect(cycle?.allPass).toBe(false);
+    expect(cycle?.to).toBe("v1.0");
   });
 });

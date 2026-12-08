@@ -4,7 +4,9 @@
  * y posición en el commodity subyacente (cross-hedge por beta). Incluye estimador de Hurst y exponente
  * de Lyapunov de un modelo de juguete para el panel matemático.
  */
-import { DAYS_PER_YEAR, gaussian, mulberry32 } from "@/shared/lib/fx";
+import { adjustmentCoefficient, basisRisk, equivalencePremium, reserveForRuin, volatilityDrag, type BasisRisk } from "@/shared/lib/actuarial";
+import { bumpVersion, shiftWeight, verifyInvariants, type EvolutionCycle } from "@/shared/lib/evolution";
+import { DAYS_PER_YEAR, gaussian, mulberry32, simulateTerminalRates } from "@/shared/lib/fx";
 
 export type AssetId = "petroleo" | "acero" | "agro" | "manufactura";
 
@@ -49,6 +51,8 @@ export interface SyntheticInput {
   vol: number;
   rDomestic: number;
   rForeign: number;
+  /** Pesos de política (autoevolución). Si se omiten, se usan los pesos base 50/30/20. */
+  policyWeights?: Readonly<Record<LegId, number>>;
 }
 
 export const DEFAULT_SYNTHETIC: SyntheticInput = Object.freeze({
@@ -88,14 +92,11 @@ export interface SyntheticResult {
   commodityMovePct: number;
 }
 
-export function legWeights(legs: Record<LegId, boolean>, hedgeRatio: number): Record<LegId, number> {
-  const active = (Object.keys(BASE_WEIGHTS) as LegId[]).filter((k) => legs[k]);
-  const total = active.reduce((a, k) => a + BASE_WEIGHTS[k], 0);
-  return {
-    swap: legs.swap ? (BASE_WEIGHTS.swap / total) * hedgeRatio : 0,
-    inverseEtf: legs.inverseEtf ? (BASE_WEIGHTS.inverseEtf / total) * hedgeRatio : 0,
-    commodity: legs.commodity ? (BASE_WEIGHTS.commodity / total) * hedgeRatio : 0,
-  };
+export function legWeights(legs: Record<LegId, boolean>, hedgeRatio: number, base: Readonly<Record<LegId, number>> = BASE_WEIGHTS): Record<LegId, number> {
+  const active = (Object.keys(base) as LegId[]).filter((k) => legs[k] && base[k] > 0);
+  const total = active.reduce((a, k) => a + base[k], 0);
+  const share = (k: LegId) => (legs[k] && total > 0 ? (base[k] / total) * hedgeRatio : 0);
+  return { swap: share("swap"), inverseEtf: share("inverseEtf"), commodity: share("commodity") };
 }
 
 export function syntheticHedge(input: SyntheticInput): SyntheticResult {
@@ -103,7 +104,7 @@ export function syntheticHedge(input: SyntheticInput): SyntheticResult {
   if (!(q > 0 && s0 > 0 && sT > 0 && input.days > 0)) throw new Error("Monto, plazo y tipos de cambio deben ser positivos");
   const t = input.days / DAYS_PER_YEAR;
   const asset = ASSETS.find((a) => a.id === input.asset) ?? ASSETS[0];
-  const w = legWeights(input.legs, input.hedgeRatio);
+  const w = legWeights(input.legs, input.hedgeRatio, input.policyWeights);
   const fxReturn = sT / s0 - 1;
   const forward = s0 * Math.exp((input.rDomestic - input.rForeign) * t);
   // Erosión por rebalanceo diario de un ETF −1x ≈ σ²·T, más comisión anual.
@@ -215,4 +216,81 @@ export function lyapunovLogistic(r: number, n = 4000, x0 = 0.31): number {
     if (i >= burn) sum += Math.log(Math.max(Math.abs(r * (1 - 2 * x)), 1e-12));
   }
   return sum / n;
+}
+
+export const POLICY_V1: Readonly<Record<LegId, number>> = Object.freeze({ ...BASE_WEIGHTS });
+/** Umbral de correlación por debajo del cual la pata de commodity se considera rota. */
+export const CORRELATION_BREAK = 0.6;
+const LAB_PATHS = 2000;
+const LAB_SEED = 314;
+const SAFETY_LOADING = 0.2;
+const RUIN_TARGET = 0.01;
+
+export interface ActuarialLab {
+  basis: BasisRisk;
+  /** Costo de arrastre del ETF inverso en MXN (−½L(L−1)σ²t con L = −1). */
+  etfDragMxn: number;
+  /** Pérdida esperada contra lo pactado (déficit promedio por operación). */
+  expectedShortfallMxn: number;
+  /** Probabilidad de que la cobertura quede por debajo de lo pactado. */
+  shortfallProb: number;
+  premiumMxn: number;
+  adjustmentR: number;
+  /** Reserva de solvencia para que ψ(u) ≤ 1 % (cota de Lundberg). */
+  reserveMxn: number;
+  theta: number;
+  ruinTarget: number;
+}
+
+/** Laboratorio actuarial: riesgo base, arrastre del ETF y reserva de solvencia de Cramér-Lundberg sobre escenarios Monte Carlo. */
+export function actuarialLab(input: SyntheticInput): ActuarialLab {
+  const rates = simulateTerminalRates({ spot: input.s0, vol: input.vol, days: input.days, paths: LAB_PATHS, seed: LAB_SEED });
+  const runs = rates.map((sT) => syntheticHedge({ ...input, sT }));
+  const exposure = runs.map((r) => r.unhedgedMxn - r.agreedMxn);
+  const hedge = runs.map((r) => r.hedgedMxn - r.unhedgedMxn);
+  const shortfalls = runs.map((r) => Math.max(0, r.agreedMxn - r.hedgedMxn));
+  const claims = shortfalls.filter((x) => x > 0);
+  const expectedShortfallMxn = shortfalls.reduce((a, b) => a + b, 0) / shortfalls.length;
+  const meanClaim = claims.length ? claims.reduce((a, b) => a + b, 0) / claims.length : 0;
+  const adjustmentR = meanClaim > 0 ? adjustmentCoefficient(SAFETY_LOADING, meanClaim) : Infinity;
+  const w = legWeights(input.legs, input.hedgeRatio, input.policyWeights);
+  return {
+    basis: basisRisk(exposure, hedge),
+    etfDragMxn: w.inverseEtf * input.amountUsd * input.s0 * Math.abs(volatilityDrag(-1, input.vol, input.days / DAYS_PER_YEAR)),
+    expectedShortfallMxn,
+    shortfallProb: claims.length / shortfalls.length,
+    premiumMxn: equivalencePremium(expectedShortfallMxn, SAFETY_LOADING),
+    adjustmentR,
+    reserveMxn: Number.isFinite(adjustmentR) ? reserveForRuin(RUIN_TARGET, adjustmentR) : 0,
+    theta: SAFETY_LOADING,
+    ruinTarget: RUIN_TARGET,
+  };
+}
+
+/** Ciclo recursivo: si la correlación se rompe, A3 → A4 mueve peso del commodity a la permuta y se verifica antes de promover. */
+export function evolveOnCorrelationBreak(input: SyntheticInput, version: string, integrityOk: boolean): EvolutionCycle | null {
+  if (!(input.legs.commodity && input.correlationRealized < CORRELATION_BREAK)) return null;
+  const current = input.policyWeights ?? POLICY_V1;
+  if (current.commodity === 0) return null;
+  const next = shiftWeight(current, "commodity", "swap", current.commodity);
+  const before = actuarialLab(input);
+  const after = actuarialLab({ ...input, policyWeights: next });
+  const atScenario = syntheticHedge({ ...input, policyWeights: next });
+  const { results, allPass } = verifyInvariants([
+    { id: "basis", label: "Riesgo base ε (después / antes)", value: after.basis.ratio, limit: before.basis.ratio, op: "<=" },
+    { id: "floor", label: "Valor cubierto / pactado en el escenario", value: atScenario.hedgedMxn / atScenario.agreedMxn, limit: 0.99, op: ">=" },
+    { id: "sha", label: "Integridad SHA-256 de respaldos (1 = válida)", value: integrityOk ? 1 : 0, limit: 1, op: ">=" },
+  ]);
+  return {
+    deviation: `Ruptura de correlación: se cumple ${Math.round(input.correlationRealized * 100)} % < ${CORRELATION_BREAK * 100} %. La pata de commodity deja de compensar.`,
+    mutation: `A3 → A4 reescribe pesos: commodity ${Math.round(current.commodity * 100)} % → 0 %, permuta ${Math.round(current.swap * 100)} % → ${Math.round(next.swap * 100)} %.`,
+    invariants: results,
+    allPass,
+    from: version,
+    to: bumpVersion(version, allPass),
+  };
+}
+
+export function evolvedWeights(current: Readonly<Record<LegId, number>> = POLICY_V1): Record<LegId, number> {
+  return shiftWeight(current, "commodity", "swap", current.commodity);
 }

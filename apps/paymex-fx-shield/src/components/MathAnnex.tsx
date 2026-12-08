@@ -1,9 +1,34 @@
+import { HypothesisThesis } from "@/shared/components/HypothesisThesis";
 import { Math, Theorem } from "@/shared/components/Math";
 
 /** Anexo matemático cuantitativo del Link A (contenido de servidor, se muestra en modal). */
 export function MathAnnex() {
   return (
     <div className="space-y-5">
+      <HypothesisThesis
+        status="Simulado"
+        theorems="Teoremas A.1 – A.3, Rough Bergomi, HJB y Cramér-Lundberg"
+        problem={{
+          hypothesis:
+            "Exportadores e importadores creen que su ganancia queda cerrada al emitir la factura; durante la ventana de cobro el tipo de cambio sigue un proceso de volatilidad rugosa con saltos de régimen que vuelve rentables operaciones en pérdidas no medidas, agravadas por riesgos operativos y cibernéticos.",
+          thesis: "El enemigo no es vender caro o barato: es la erosión estocástica del valor en tránsito. Quien no modela memoria de volatilidad, régimen e integridad absorbe pérdidas estructurales como «costo natural».",
+        }}
+        solution={{
+          hypothesis:
+            "Si se estima el régimen (H, λ) y se coordina una cobertura sintética de tres patas en un grafo de agentes con validación criptográfica, la pata contraria compensa la caída cambiaria y acota el riesgo de cola.",
+          thesis:
+            "La protección en entornos caóticos exige control estocástico adaptativo (HJB + Rough Bergomi): ante un choque los agentes mutan sus conexiones (A3 → A4, A1 → A5), con riesgo base medido y reserva de solvencia explícita.",
+        }}
+      />
+      <section className="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+        <p className="font-semibold">Capa actuarial: equivalencia, riesgo base y ruina</p>
+        <Math block tex={String.raw`P = \mathbb{E}[L] + \theta\,\mathbb{E}[L], \qquad \varepsilon_t = \Delta V^{\text{exp}}_t + \Delta V^{\text{cob}}_t`} />
+        <Math block tex={String.raw`\psi(u) \le e^{-Ru}, \quad R = \frac{\theta}{(1+\theta)\mu}\ \text{(déficits exponenciales)}, \qquad \text{ETF}_{L}:\ -\tfrac12 L(L-1)\sigma^2 t`} />
+        <p className="text-sm text-zinc-600 dark:text-zinc-300">
+          La «Tarjeta del Uno» calcula ε, el arrastre del ETF inverso y la reserva u que mantiene la cota de ruina bajo 1 %. Es un laboratorio de
+          cobertura sintética, no una póliza: una oferta real requeriría reservas reguladas (CNSF/CNBV).
+        </p>
+      </section>
       <p className="text-sm text-zinc-600 dark:text-zinc-300">
         <strong>Nota histórica.</strong> En los años 80 y 90, el trabajo cuantitativo de Jim Simons combinó modelos ocultos de Markov, el algoritmo de
         Baum-Welch y arbitraje estadístico. El USD/MXN actual muestra saltos, memoria larga y volatilidad rugosa que rompen los supuestos brownianos
