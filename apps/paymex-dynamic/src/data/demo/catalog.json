@@ -1,0 +1,62 @@
+{
+  "calzado": {
+    "keywords": ["bota", "botas", "zapato", "tenis", "calzado", "sandalia"],
+    "flow": "Sourcing de calzado",
+    "retailMxn": 1290,
+    "kgPerUnit": 1.3,
+    "tariffPct": 0.3,
+    "opportunities": [
+      { "name": "Bota alta de piel sintética", "score": 86, "signals": { "publicaciones": "+2.4k / sem.", "comentarios": "71 % intención de compra", "busquedas": "+38 % en 12 sem.", "temporada": "Alta: nov–feb", "competencia": "Media" } },
+      { "name": "Botín chelsea con plataforma", "score": 79, "signals": { "publicaciones": "+1.1k / sem.", "comentarios": "64 % intención de compra", "busquedas": "+22 % en 12 sem.", "temporada": "Alta: oct–ene", "competencia": "Alta" } },
+      { "name": "Bota vaquera bordada", "score": 74, "signals": { "publicaciones": "+800 / sem.", "comentarios": "58 % intención de compra", "busquedas": "+17 % en 12 sem.", "temporada": "Media todo el año", "competencia": "Baja" } }
+    ]
+  },
+  "iluminacion": {
+    "keywords": ["lámpara", "lampara", "lámparas", "lamparas", "luz", "luces", "iluminación"],
+    "flow": "Sourcing de iluminación",
+    "retailMxn": 890,
+    "kgPerUnit": 1.8,
+    "tariffPct": 0.15,
+    "opportunities": [
+      { "name": "Lámpara de mesa recargable", "score": 83, "signals": { "publicaciones": "+1.9k / sem.", "comentarios": "66 % intención de compra", "busquedas": "+41 % en 12 sem.", "temporada": "Todo el año", "competencia": "Media" } },
+      { "name": "Lámpara de luna 3D", "score": 72, "signals": { "publicaciones": "+950 / sem.", "comentarios": "52 % intención de compra", "busquedas": "+12 % en 12 sem.", "temporada": "Alta: dic", "competencia": "Alta" } },
+      { "name": "Tira LED de ambiente", "score": 69, "signals": { "publicaciones": "+700 / sem.", "comentarios": "49 % intención de compra", "busquedas": "+9 % en 12 sem.", "temporada": "Todo el año", "competencia": "Alta" } }
+    ]
+  },
+  "textil": {
+    "keywords": ["suéter", "sueter", "suéteres", "sueteres", "ropa", "playera", "sudadera", "navideño", "navideños"],
+    "flow": "Sourcing textil",
+    "retailMxn": 690,
+    "kgPerUnit": 0.6,
+    "tariffPct": 0.35,
+    "opportunities": [
+      { "name": "Suéter navideño personalizado", "score": 88, "signals": { "publicaciones": "+3.2k / sem.", "comentarios": "74 % intención de compra", "busquedas": "+65 % en 8 sem.", "temporada": "Pico: nov–dic", "competencia": "Media" } },
+      { "name": "Sudadera familiar a juego", "score": 77, "signals": { "publicaciones": "+1.4k / sem.", "comentarios": "61 % intención de compra", "busquedas": "+28 % en 12 sem.", "temporada": "Alta: nov–ene", "competencia": "Media" } },
+      { "name": "Pijama térmica estampada", "score": 70, "signals": { "publicaciones": "+600 / sem.", "comentarios": "55 % intención de compra", "busquedas": "+14 % en 12 sem.", "temporada": "Alta: dic–feb", "competencia": "Baja" } }
+    ]
+  },
+  "juguetes": {
+    "keywords": ["juguete", "juguetes", "peluche", "didáctico", "didactico"],
+    "flow": "Sourcing de juguetes",
+    "retailMxn": 590,
+    "kgPerUnit": 0.7,
+    "tariffPct": 0.2,
+    "opportunities": [
+      { "name": "Bloques magnéticos educativos", "score": 85, "signals": { "publicaciones": "+2.0k / sem.", "comentarios": "69 % intención de compra", "busquedas": "+33 % en 12 sem.", "temporada": "Pico: dic y abr", "competencia": "Media" } },
+      { "name": "Peluche con sonido relajante", "score": 75, "signals": { "publicaciones": "+1.0k / sem.", "comentarios": "57 % intención de compra", "busquedas": "+19 % en 12 sem.", "temporada": "Alta: dic", "competencia": "Media" } },
+      { "name": "Kit de ciencia para niños", "score": 71, "signals": { "publicaciones": "+650 / sem.", "comentarios": "54 % intención de compra", "busquedas": "+11 % en 12 sem.", "temporada": "Todo el año", "competencia": "Baja" } }
+    ]
+  },
+  "general": {
+    "keywords": [],
+    "flow": "Sourcing general",
+    "retailMxn": 790,
+    "kgPerUnit": 1,
+    "tariffPct": 0.2,
+    "opportunities": [
+      { "name": "Variante más buscada", "score": 76, "signals": { "publicaciones": "+1.2k / sem.", "comentarios": "60 % intención de compra", "busquedas": "+20 % en 12 sem.", "temporada": "Por validar", "competencia": "Media" } },
+      { "name": "Variante premium", "score": 70, "signals": { "publicaciones": "+600 / sem.", "comentarios": "55 % intención de compra", "busquedas": "+12 % en 12 sem.", "temporada": "Por validar", "competencia": "Baja" } },
+      { "name": "Variante económica", "score": 66, "signals": { "publicaciones": "+900 / sem.", "comentarios": "48 % intención de compra", "busquedas": "+8 % en 12 sem.", "temporada": "Por validar", "competencia": "Alta" } }
+    ]
+  }
+}
