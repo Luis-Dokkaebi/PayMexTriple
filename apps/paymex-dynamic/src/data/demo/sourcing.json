@@ -1,0 +1,76 @@
+{
+  "fxRate": 19,
+  "unitUsdByCategory": {
+    "calzado": 14,
+    "iluminacion": 9,
+    "textil": 6.5,
+    "juguetes": 5,
+    "general": 8
+  },
+  "suppliers": [
+    {
+      "id": "s1",
+      "node": "B1a",
+      "region": "Asia",
+      "country": "China",
+      "priceFactor": 1,
+      "moq": 300,
+      "quality": 3,
+      "leadDays": 25
+    },
+    {
+      "id": "s3",
+      "node": "B1b",
+      "region": "Europa",
+      "country": "Turquía",
+      "priceFactor": 1.35,
+      "moq": 200,
+      "quality": 4,
+      "leadDays": 21
+    },
+    {
+      "id": "s4",
+      "node": "B1c",
+      "region": "Sudamérica",
+      "country": "Brasil",
+      "priceFactor": 1.5,
+      "moq": 150,
+      "quality": 5,
+      "leadDays": 18
+    },
+    {
+      "id": "s2",
+      "node": "B1d",
+      "region": "Nacional",
+      "country": "México",
+      "priceFactor": 1.7,
+      "moq": 100,
+      "quality": 4,
+      "leadDays": 12,
+      "domestic": true
+    }
+  ],
+  "freight": [
+    {
+      "id": "maritimo",
+      "label": "Marítimo",
+      "usdPerKg": 0.9,
+      "transitDays": 38,
+      "risk": "Retrasos en puerto y rolado de contenedor"
+    },
+    {
+      "id": "aereo",
+      "label": "Aéreo",
+      "usdPerKg": 6.5,
+      "transitDays": 7,
+      "risk": "Costo alto y límite de volumen"
+    },
+    {
+      "id": "terrestre",
+      "label": "Terrestre nacional",
+      "usdPerKg": 0.35,
+      "transitDays": 4,
+      "risk": "Saturación de carreteras en temporada alta"
+    }
+  ]
+}
