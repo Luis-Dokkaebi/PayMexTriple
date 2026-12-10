@@ -15,8 +15,10 @@ import { MathAnnex } from "@/components/MathAnnex";
 import { ModalButton } from "@/shared/components/ModalButton";
 import { ExecHeader } from "@/shared/components/ExecHeader";
 import { MaturityLadder } from "@/shared/components/MaturityLadder";
+import { QuantCenter } from "@/components/QuantCenter";
 
 const NAV = [
+  { href: "#centro", label: "Centro FX" },
   { href: "#tarjeta", label: "Tarjeta del Uno" },
   { href: "#agentes", label: "Agentes" },
   { href: "#motor", label: "Regímenes" },
@@ -90,6 +92,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <QuantCenter />
 
         {/* Motor cuantitativo */}
         <Section

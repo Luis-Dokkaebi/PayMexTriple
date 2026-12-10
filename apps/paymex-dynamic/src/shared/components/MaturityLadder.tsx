@@ -1,7 +1,7 @@
 const STEPS = [
-  { id: "C", name: "Pay Mex Dynamic", url: "https://paymex-dynamic.vercel.app", role: "Abre la junta: vende el negocio completo en 60 segundos." },
-  { id: "B", name: "Pay Mex Risk & Treasury", url: "https://paymex-risk-treasury.vercel.app", role: "Cierra al CFO y al área legal y financiera: CVaR, contrapartes y cumplimiento." },
-  { id: "A", name: "Pay Mex FX Shield", url: "https://paymex-fx-shield.vercel.app", role: "Cierra al socio técnico o quant: volatilidad rugosa, control óptimo y ciberdefensa." },
+  { id: "C", name: "Experiencia de cliente — C", url: "https://paymex-dynamic.vercel.app", role: "Abre la junta: vende el negocio completo en 60 segundos." },
+  { id: "B", name: "Tesorería y cumplimiento — B", url: "https://paymex-risk-treasury.vercel.app", role: "Cierra al CFO y al área legal y financiera: CVaR, contrapartes y cumplimiento." },
+  { id: "A", name: "Motor cuantitativo — A", url: "https://paymex-fx-shield.vercel.app", role: "Cierra al socio técnico o quant: volatilidad rugosa, control óptimo y ciberdefensa." },
 ] as const;
 
 /** Escalera de madurez que conecta los tres sitios. */

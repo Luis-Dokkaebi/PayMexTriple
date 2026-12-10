@@ -10,9 +10,11 @@ import { ModalButton } from "@/shared/components/ModalButton";
 import { OpenDecision } from "@/components/OpenDecision";
 import { FeynmanButton } from "@/shared/components/ExecHeader";
 import { MaturityLadder } from "@/shared/components/MaturityLadder";
+import { RiskCalculator } from "@/components/RiskCalculator";
 
 const NAV = [
   { href: "#demo", label: "Demo" },
+  { href: "#mi-riesgo", label: "Mi riesgo" },
   { href: "#saas", label: "Del SaaS" },
   { href: "#principios", label: "Principios" },
   { href: "#decision", label: "Decisión" },
@@ -74,6 +76,7 @@ export default function Home() {
       />
       <main id="contenido">
         <DynamicDemo />
+        <RiskCalculator />
 
         <Section id="saas" eyebrow="01" title="Del SaaS al software vivo" tone="muted">
           <div className="overflow-x-auto rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">

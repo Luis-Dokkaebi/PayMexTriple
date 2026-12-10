@@ -77,10 +77,10 @@ export function CheckoutFlow() {
 
       {step === "done" && (
         <div className="mt-5 space-y-3 text-center">
-          <p className="text-lg font-semibold">{insured ? "Operación asegurada" : "Operación sin protección"}</p>
+          <p className="text-lg font-semibold">{insured ? "Protección preparada (simulación)" : "Operación sin protección"}</p>
           <p className="text-sm text-zinc-600 dark:text-zinc-300">
             {insured
-              ? `«Nosotros te devolvemos el monto total, aunque el peso suba, baje o haya flujo.» En ${days} días recibes ${fmtMXN(q.protectedMxn)}.`
+              ? `Escenario simulado: con una cobertura contratada con una institución autorizada recibirías alrededor de ${fmtMXN(q.protectedMxn)} en ${days} días. No es una garantía ni una cotización.`
               : "Tu cobro quedará expuesto al tipo de cambio del día en que llegue el dinero."}
           </p>
           <button type="button" onClick={() => setStep("cart")} className="text-sm underline">

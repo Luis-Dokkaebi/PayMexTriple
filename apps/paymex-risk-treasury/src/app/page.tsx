@@ -12,8 +12,10 @@ import { INSTRUMENTS } from "@/components/Instruments";
 import { ExecHeader } from "@/shared/components/ExecHeader";
 import { HypothesisThesis } from "@/shared/components/HypothesisThesis";
 import { MaturityLadder } from "@/shared/components/MaturityLadder";
+import { TreasuryCenter } from "@/components/TreasuryCenter";
 
 const NAV = [
+  { href: "#centro", label: "Centro FX" },
   { href: "#problema", label: "Problema" },
   { href: "#producto", label: "Producto" },
   { href: "#agentes", label: "Agentes" },
@@ -102,6 +104,8 @@ export default function Home() {
           </div>
         </section>
 
+        <TreasuryCenter />
+
         {/* 1 */}
         <Section id="problema" eyebrow="01" title="El problema: vender hoy y cobrar después">
           <div className="grid gap-8 lg:grid-cols-2">
@@ -150,7 +154,7 @@ export default function Home() {
             Los futuros estandarizados existen, pero implican vencimientos, márgenes, ajustes diarios y riesgo de base.
           </p>
           <div className="mt-6 rounded-2xl bg-pm-ink p-6 text-pm-paper">
-            <p className="text-2xl font-bold">«Asegurar un tipo de cambio no es apostar a que el dólar baje.»</p>
+            <p className="text-2xl font-bold">«Fijar un tipo de cambio no es apostar a que el dólar baje.»</p>
             <p className="mt-2 text-pm-paper/80">
               Una posición corta sin relación con la factura crea un riesgo adicional. <strong>Cobertura ≠ especulación</strong>: la cobertura
               compensa una exposición real y existente; la especulación crea una nueva.
