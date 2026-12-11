@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/shared/components/SiteHeader";
 import { StartHere } from "@/shared/components/onboarding/StartHere";
+import { IncisoPhoneDemo } from "@/components/IncisoPhoneDemo";
 import { Card, Section } from "@/shared/components/Section";
 import { LegalFooter } from "@/shared/components/LegalFooter";
 import { Tag } from "@/shared/components/Tag";
@@ -76,7 +77,7 @@ export default function Home() {
         }
       />
       <main id="contenido">
-        <StartHere experience="C" />
+        <StartHere experience="C" incisoDemo={<IncisoPhoneDemo />} />
         <DynamicDemo />
         <RiskCalculator />
 

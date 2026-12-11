@@ -7,6 +7,8 @@ import type { OperationSide } from "../fxcenter/case";
 
 export const PHONE_SCREENS = Object.freeze([
   { id: "inicio", label: "Inicio" },
+  // Contenido del Inciso de cada link (A, B o C): tesis, demo, agentes y teoremas.
+  { id: "inciso", label: "Inciso" },
   { id: "operacion", label: "Operación" },
   { id: "exposicion", label: "Exposición" },
   { id: "escenarios", label: "Escenarios" },
