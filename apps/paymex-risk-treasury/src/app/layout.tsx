@@ -8,6 +8,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://paymex-risk-treasury.vercel.app"),
   title: "Pay Mex Risk & Treasury · Protección del valor comercial",
   description: "Pay Mex Risk detecta cuánto puedes perder por tipo de cambio, cuánto cuesta protegerte y qué institución puede asumir ese riesgo.",
   robots: { index: false, follow: false },

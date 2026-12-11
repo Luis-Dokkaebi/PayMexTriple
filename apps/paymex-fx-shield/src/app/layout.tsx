@@ -8,6 +8,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://paymex-fx-shield.vercel.app"),
   title: "Pay Mex FX Shield · Motor cuantitativo de cobertura y ciberdefensa",
   description: "Vendiste en dólares. Cobras en 60 días. Pay Mex FX Shield protege el valor de tu operación durante 30, 60 o 90 días.",
   robots: { index: false, follow: false },

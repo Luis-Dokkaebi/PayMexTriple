@@ -8,6 +8,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://paymex-dynamic.vercel.app"),
   title: "Pay Mex Dynamic · Dime qué quieres vender",
   description: "Trade + Risk como software vivo de agentes semánticos, autorrecursivos y autoevolutivos. Powered by Kiilonova.",
   robots: { index: false, follow: false },

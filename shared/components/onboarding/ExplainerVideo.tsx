@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MARK_PATH, MARK_VIEWBOX } from "../Brand";
 import { VIDEO_PLACEHOLDER, VIDEO_SCENES, VIDEO_TITLE, toWebVTT, totalDuration, transcript } from "../../lib/onboarding/video";
 import { ModalButton } from "../ModalButton";
 
@@ -21,6 +22,9 @@ function Cover() {
       <rect width="640" height="360" fill="url(#pmv-bg)" />
       <path d="M0 250 C 120 230, 200 290, 320 240 S 520 170, 640 190" fill="none" stroke="#C8A24A" strokeWidth="2" opacity=".55" />
       <path d="M0 250 L 640 250" stroke="#19C37D" strokeWidth="2" strokeDasharray="6 8" opacity=".55" />
+      <svg x="560" y="36" width="40" height="54" viewBox={MARK_VIEWBOX} aria-hidden>
+        <path fillRule="evenodd" d={MARK_PATH} fill="#F7F7F5" />
+      </svg>
       <text x="40" y="70" fill="#C8A24A" fontFamily="monospace" fontSize="13" letterSpacing="2">PAY MEX · VIDEO EXPLICATIVO</text>
       <text x="40" y="112" fill="#F7F7F5" fontFamily="sans-serif" fontSize="30" fontWeight="700">Cómo Pay Mex calcula</text>
       <text x="40" y="148" fill="#F7F7F5" fontFamily="sans-serif" fontSize="30" fontWeight="700">el riesgo cambiario</text>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BRAND_NAME, BrandMark, BrandWordmark } from "./Brand";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface NavItem {
@@ -13,11 +14,10 @@ export function SiteHeader({ product, nav, badge, actions }: { product: string; 
         Saltar al contenido
       </a>
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-        <a href="#" className="flex items-center gap-2 font-semibold">
-          <Logo />
-          <span>
-            Pay Mex <span className="text-pm-deep dark:text-pm-accent">{product}</span>
-          </span>
+        <a href="#" aria-label={`${BRAND_NAME} ${product}, ir al inicio`} className="flex items-center gap-2.5 font-semibold text-zinc-950 dark:text-white">
+          <BrandMark className="h-8 w-auto shrink-0 sm:hidden lg:block xl:hidden" />
+          <BrandWordmark className="hidden h-[18px] w-auto shrink-0 sm:block lg:hidden xl:block" />
+          <span className="border-l border-zinc-300 pl-2.5 text-sm leading-tight text-pm-deep dark:border-zinc-700 dark:text-pm-accent">{product}</span>
         </a>
         {badge && (
           <span className="hidden rounded-full bg-pm-gold/20 px-2 py-0.5 text-xs font-medium text-amber-900 sm:inline dark:text-pm-gold">
@@ -40,13 +40,11 @@ export function SiteHeader({ product, nav, badge, actions }: { product: string; 
   );
 }
 
-/** Marca propia en SVG (sin imágenes de terceros). */
+/** Símbolo de la marca Paymex BTC (se conserva el nombre `Logo` por compatibilidad). */
 export function Logo({ size = 28 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
-      <rect width="32" height="32" rx="8" fill="#0B3D2E" />
-      <path d="M9 22V10h7a4 4 0 0 1 0 8h-7" fill="none" stroke="#19C37D" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="23" cy="22" r="2.4" fill="#C8A24A" />
-    </svg>
+    <span className="inline-flex text-zinc-950 dark:text-white" style={{ height: size }}>
+      <BrandMark className="h-full w-auto" />
+    </span>
   );
 }
