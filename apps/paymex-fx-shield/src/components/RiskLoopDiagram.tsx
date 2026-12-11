@@ -29,7 +29,7 @@ export function RiskLoopDiagram() {
         </defs>
         <path d="M750 10 C 750 80, 150 80, 150 12" fill="none" stroke="#19C37D" strokeWidth="3" className="anim-dash" markerEnd="url(#arrow)" />
         <text x="450" y="84" textAnchor="middle" fill="#C8A24A" fontSize="15" fontWeight="600">
-          «Aquí ya te paga el futuro 1,100; ya no perdemos.»
+          «Aquí la posición de cobertura compensa 1,100; la pérdida queda acotada.»
         </text>
       </svg>
       <p className="mt-4 text-center text-pm-accent md:hidden">↺ La ganancia de la posición regresa al cliente al cobrar.</p>

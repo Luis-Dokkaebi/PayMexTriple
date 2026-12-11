@@ -105,8 +105,8 @@ export function DynamicDemo() {
             <h1>
               <label htmlFor="intent" className="block text-balance text-4xl font-bold tracking-tight sm:text-6xl">¿Qué quieres vender o comprar?</label>
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-pm-paper/75">
-              Te decimos qué está en tendencia, dónde comprarlo, cuánto cuesta ponerlo en México y cómo proteger tu dinero mientras llega.
+            <p className="mx-auto mt-4 max-w-2xl text-pm-paper/75">
+              Comprar a ciegas y pagar en dólares quema margen: Pay Mex te dice qué vender, dónde comprarlo, cuánto cuesta en México y cómo protegerlo.
             </p>
             <div className="mt-8 flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-2xl sm:flex-row">
               <input

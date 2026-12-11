@@ -131,11 +131,13 @@ export function MarkovEngine() {
             <dt className="text-zinc-500">Hurst H estimado</dt>
             <dd className="font-mono text-sm font-semibold">{diag.hEst.toFixed(3)}</dd>
             <dd className="text-[10px] text-zinc-500">modelo H = {diag.hTrue}</dd>
+            <dd className="mt-1 text-[11px] text-zinc-600 dark:text-zinc-300">{hurstText(diag.hEst)}</dd>
           </div>
           <div className="rounded-lg border border-zinc-200 p-2 dark:border-zinc-800">
             <dt className="text-zinc-500">Lyapunov λ_max</dt>
             <dd className={`font-mono text-sm font-semibold ${diag.lambda > LYAPUNOV_CRITICAL ? "text-amber-500" : ""}`}>{diag.lambda.toFixed(3)}</dd>
             <dd className="text-[10px] text-zinc-500">{diag.lambda > LYAPUNOV_CRITICAL ? "> λ_c: alerta" : "≤ λ_c: estable"}</dd>
+            <dd className="mt-1 text-[11px] text-zinc-600 dark:text-zinc-300">{lyapunovText(diag.lambda)}</dd>
           </div>
         </dl>
         <p className="mt-2 text-[11px] text-zinc-500">H se estima por variograma sobre una trayectoria fraccional simulada; λ es exacto para un mapa logístico de juguete. No son estimaciones del USD/MXN real.</p>
@@ -174,4 +176,18 @@ export function MarkovEngine() {
       </div>
     </div>
   );
+}
+
+/** Traducción a lenguaje natural del exponente de Hurst. */
+function hurstText(h: number): string {
+  if (h < 0.5) return "Mercado rugoso y nervioso: la cobertura tradicional subestima el golpe.";
+  if (h > 0.5) return "Mercado con tendencia persistente: los movimientos se refuerzan.";
+  return "Mercado sin memoria: paseo aleatorio clásico.";
+}
+
+/** Traducción a lenguaje natural del exponente de Lyapunov. */
+function lyapunovText(lambda: number): string {
+  return lambda > LYAPUNOV_CRITICAL
+    ? "Pequeños choques se amplifican: el pronóstico pierde validez rápido."
+    : "Los choques se disipan: el régimen es predecible a corto plazo.";
 }

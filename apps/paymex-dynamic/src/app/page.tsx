@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/shared/components/SiteHeader";
+import { StartHere } from "@/shared/components/onboarding/StartHere";
 import { Card, Section } from "@/shared/components/Section";
 import { LegalFooter } from "@/shared/components/LegalFooter";
 import { Tag } from "@/shared/components/Tag";
@@ -8,9 +9,13 @@ import { PitchCarousel } from "@/components/PitchCarousel";
 import { KiilonovaAnnex } from "@/components/KiilonovaAnnex";
 import { ModalButton } from "@/shared/components/ModalButton";
 import { OpenDecision } from "@/components/OpenDecision";
+import { FeynmanButton } from "@/shared/components/ExecHeader";
+import { MaturityLadder } from "@/shared/components/MaturityLadder";
+import { RiskCalculator } from "@/components/RiskCalculator";
 
 const NAV = [
   { href: "#demo", label: "Demo" },
+  { href: "#mi-riesgo", label: "Mi riesgo" },
   { href: "#saas", label: "Del SaaS" },
   { href: "#principios", label: "Principios" },
   { href: "#decision", label: "Decisión" },
@@ -60,13 +65,20 @@ export default function Home() {
         nav={NAV}
         badge="Powered by Kiilonova"
         actions={
-          <ModalButton label="Modo Inversionista (Pitch 5 Slides)" title="Modo Inversionista · Pitch en 5 diapositivas" wide className="rounded-full border border-kiilo px-3 py-1.5 text-xs font-semibold text-kiilo hover:bg-kiilo/10 sm:text-sm dark:text-kiilo-light">
-            <PitchCarousel />
-          </ModalButton>
+          <div className="flex flex-wrap items-center gap-2">
+            <FeynmanButton title="¿Cómo funciona Pay Mex? (Modo Feynman)">
+              <FeynmanC />
+            </FeynmanButton>
+            <ModalButton label="Modo Inversionista (Pitch 5 Slides)" title="Modo Inversionista · Pitch en 5 diapositivas" wide className="rounded-full border border-kiilo px-3 py-1.5 text-xs font-semibold text-kiilo hover:bg-kiilo/10 sm:text-sm dark:text-kiilo-light">
+              <PitchCarousel />
+            </ModalButton>
+          </div>
         }
       />
       <main id="contenido">
+        <StartHere experience="C" />
         <DynamicDemo />
+        <RiskCalculator />
 
         <Section id="saas" eyebrow="01" title="Del SaaS al software vivo" tone="muted">
           <div className="overflow-x-auto rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
@@ -195,6 +207,7 @@ export default function Home() {
             <div className="mt-8"><InterestForm cta="Quiero un piloto" /></div>
           </div>
         </section>
+        <MaturityLadder current="C" />
       </main>
       <LegalFooter>
         <p className="text-zinc-400">
@@ -205,6 +218,25 @@ export default function Home() {
           <KiilonovaAnnex />
         </ModalButton>
       </LegalFooter>
+    </>
+  );
+}
+
+function FeynmanC() {
+  return (
+    <>
+      <p>
+        Imagina que quieres abrir un puesto de botas para Navidad. Necesitas saber tres cosas: qué botas quiere la gente, quién te las vende más
+        baratas y a tiempo, y cuánto te van a costar de verdad cuando lleguen.
+      </p>
+      <p>
+        Pay Mex es como un equipo de ayudantes que se pasan notas. Uno mira qué se está poniendo de moda. Otro busca proveedores en varios países
+        y tacha a los que no llegarían antes del 15 de diciembre. Otro suma flete, aranceles y el riesgo de que el dólar suba mientras esperas.
+      </p>
+      <p>
+        Si algo cambia (un barco se retrasa, el dólar se mueve), los ayudantes reordenan sus notas solos, revisan que las reglas se sigan
+        cumpliendo y te lo explican. Pero ningún ayudante paga nada: una persona aprueba antes de que se mueva el dinero.
+      </p>
     </>
   );
 }

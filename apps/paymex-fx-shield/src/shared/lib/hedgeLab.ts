@@ -240,6 +240,9 @@ export interface MixResult {
  * Mezcla que minimiza CVaR95 (Rockafellar-Uryasev) sujeta a línea de crédito y presupuesto de prima.
  * Búsqueda exhaustiva en rejilla: el problema es convexo, la rejilla basta para presentarlo.
  */
+/** Quita el ruido de punto flotante de los pesos de la rejilla (0.6000000000000001 → 0.6). */
+const roundWeight = (w: number): number => Math.round(w * 1e9) / 1e9;
+
 export function optimizeMix(input: LabInput, constraints: MixConstraints, paths = 2000): MixResult {
   validate(input);
   const step = constraints.step ?? 0.1;
@@ -257,15 +260,15 @@ export function optimizeMix(input: LabInput, constraints: MixConstraints, paths 
   let best: MixResult | null = null;
   let evaluated = 0;
   for (let f = 0; f <= n; f += 1) {
-    const wf = f * step;
+    const wf = roundWeight(f * step);
     if (wf > constraints.maxForward + 1e-9) break;
     for (let c = 0; c <= n - f; c += 1) {
       for (let o = 0; o <= n - f - c; o += 1) {
-        const wc = c * step;
-        const wo = o * step;
+        const wc = roundWeight(c * step);
+        const wo = roundWeight(o * step);
         const cost = a * (wc * ctx.pCollar + wo * ctx.pOption);
         if (cost > constraints.premiumBudgetMxn + 1e-6) continue;
-        const wn = Math.max(0, 1 - wf - wc - wo);
+        const wn = roundWeight(Math.max(0, 1 - wf - wc - wo));
         const losses = terminal.map((_, i) =>
           lossOf(input.side, a * (wf * legs.forward[i] + wc * legs.collar[i] + wo * legs.option[i] + wn * legs.none[i]), reference),
         );

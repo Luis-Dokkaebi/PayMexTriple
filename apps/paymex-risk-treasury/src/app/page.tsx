@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/shared/components/SiteHeader";
+import { StartHere } from "@/shared/components/onboarding/StartHere";
 import { Card, Section } from "@/shared/components/Section";
 import { LegalFooter } from "@/shared/components/LegalFooter";
 import { Tag } from "@/shared/components/Tag";
@@ -9,8 +10,13 @@ import { AgentNetwork } from "@/components/AgentNetwork";
 import { InvoiceLab } from "@/components/InvoiceLab";
 import { Math, Theorem } from "@/shared/components/Math";
 import { INSTRUMENTS } from "@/components/Instruments";
+import { ExecHeader } from "@/shared/components/ExecHeader";
+import { HypothesisThesis } from "@/shared/components/HypothesisThesis";
+import { MaturityLadder } from "@/shared/components/MaturityLadder";
+import { TreasuryCenter } from "@/components/TreasuryCenter";
 
 const NAV = [
+  { href: "#centro", label: "Centro FX" },
   { href: "#problema", label: "Problema" },
   { href: "#producto", label: "Producto" },
   { href: "#agentes", label: "Agentes" },
@@ -63,6 +69,7 @@ export default function Home() {
     <>
       <SiteHeader product="Risk & Treasury" nav={NAV} badge="Nueva línea de producto propuesta" />
       <main id="contenido">
+        <StartHere experience="B" />
         <section className="bg-pm-deep px-4 pb-24 pt-20 text-pm-paper">
           <div className="mx-auto max-w-6xl">
             <span className="inline-block rounded-full bg-cobalt px-3 py-1 text-xs font-semibold text-white">Nueva línea de producto propuesta · Powered by Kiilonova</span>
@@ -82,14 +89,24 @@ export default function Home() {
                 adquisitivo. Pay Mex <strong>orquesta</strong>: mide, compara y conecta. La institución habilitada <strong>asume el riesgo</strong>.
               </p>
               <div className="rounded-2xl border border-white/15 bg-white/5 p-4 font-mono text-sm">
-                <p className="text-xs text-pm-paper/60">Factura #EX-2026-89</p>
+                <p className="flex items-center justify-between gap-2 text-xs text-pm-paper/60">Factura #EX-2026-89 <Tag kind="Escenario simulado" /></p>
                 <p className="mt-1 text-lg">USD 250,000 · 60 días</p>
                 <p>TC actual 19.00 MXN/USD</p>
                 <a href="#calculadora" className="mt-2 inline-block text-pm-accent underline">Analizar exposición →</a>
               </div>
             </div>
+            <div className="mt-8">
+              <ExecHeader
+                tone="dark"
+                problem="Una factura de USD 250,000 a 60 días puede perder cientos de miles de pesos si el tipo de cambio se mueve en contra antes de cobrar."
+                solution="Pay Mex Risk mide la exposición con miles de escenarios, compara forward, opción, collar y factoraje y conecta con una institución que asume el riesgo."
+                feynman={<FeynmanB />}
+              />
+            </div>
           </div>
         </section>
+
+        <TreasuryCenter />
 
         {/* 1 */}
         <Section id="problema" eyebrow="01" title="El problema: vender hoy y cobrar después">
@@ -139,7 +156,7 @@ export default function Home() {
             Los futuros estandarizados existen, pero implican vencimientos, márgenes, ajustes diarios y riesgo de base.
           </p>
           <div className="mt-6 rounded-2xl bg-pm-ink p-6 text-pm-paper">
-            <p className="text-2xl font-bold">«Asegurar un tipo de cambio no es apostar a que el dólar baje.»</p>
+            <p className="text-2xl font-bold">«Fijar un tipo de cambio no es apostar a que el dólar baje.»</p>
             <p className="mt-2 text-pm-paper/80">
               Una posición corta sin relación con la factura crea un riesgo adicional. <strong>Cobertura ≠ especulación</strong>: la cobertura
               compensa una exposición real y existente; la especulación crea una nueva.
@@ -287,6 +304,10 @@ export default function Home() {
 
         {/* 9 */}
         <Section id="ciber" eyebrow="09" title="Monitor de ciberseguridad en 3 capas">
+          <blockquote className="mb-6 border-l-4 border-pm-accent pl-4 text-lg font-semibold">
+            «Un agente que mueve o recomienda millones en divisas es un blanco financiero. Sin integridad criptográfica (SHA-256) y permisos
+            restringidos, el modelo matemático no sirve de nada.»
+          </blockquote>
           <div className="grid gap-4 md:grid-cols-3">
             {[
               ["Preventiva", [["MFA", "100 % de cuentas"], ["Privilegios mínimos", "revisados"], ["Segmentación", "activa"], ["Vulnerabilidades", "0 críticas abiertas"]]],
@@ -368,6 +389,23 @@ export default function Home() {
               <p className="mt-4 text-xs text-zinc-500">Texto del apartado basado en la Opción B; validar con el memorándum final.</p>
             </div>
           </details>
+          <div className="mt-6">
+            <HypothesisThesis
+              status="Simulado"
+              theorems="Teoremas B.1 – B.3, backtesting de Kupiec y Acerbi-Szekely"
+              problem={{
+                hypothesis:
+                  "Las empresas que venden hoy y cobran en 30 a 90 días tratan el tipo de cambio como ruido; en realidad es un riesgo de cola que puede borrar el margen completo de la operación.",
+                thesis: "Sin medir la exposición con medidas coherentes (VaR/CVaR) y sin probar el modelo fuera de muestra, la tesorería no sabe cuánto puede perder ni si su modelo le miente.",
+              }}
+              solution={{
+                hypothesis:
+                  "Si una red de agentes mide la exposición, compara instrumentos por CVaR, filtra contrapartes por CVA y recalibra cuando el backtest falla, la pérdida de cola queda acotada.",
+                thesis:
+                  "Una cobertura real funciona aunque la predicción falle: el valor protegido no depende de adivinar el tipo de cambio, y cada cambio de política pasa invariantes verificables y aprobación humana.",
+              }}
+            />
+          </div>
           <details className="mt-4 rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
             <summary className="cursor-pointer font-semibold">Matriz matemática y formulaciones (B.1 – B.3)</summary>
             <div className="mt-4 space-y-4">
@@ -430,8 +468,28 @@ export default function Home() {
             <div className="mt-10"><InterestForm cta="Quiero ser empresa piloto" /></div>
           </div>
         </section>
+        <MaturityLadder current="B" />
       </main>
       <LegalFooter />
+    </>
+  );
+}
+
+function FeynmanB() {
+  return (
+    <>
+      <p>
+        Imagina que vendes una cosecha hoy, pero te pagan en dos meses. Mientras tanto, el precio del dólar puede subir o bajar como la marea. Si
+        baja, llegas al puerto y tu barco trae menos de lo que creías.
+      </p>
+      <p>
+        Pay Mex Risk primero mide qué tan alta puede ser la ola: prueba miles de mareas posibles y te dice cuánto podrías perder en las peores.
+        Luego te enseña las anclas disponibles (forward, opción, collar, factoraje), cuánto cuesta cada una y cuál te deja más tranquilo.
+      </p>
+      <p>
+        La clave: un buen ancla funciona aunque nadie adivine la marea. Pay Mex no apuesta ni mueve tu dinero; una institución autorizada asume
+        el riesgo y una persona aprueba antes de contratar nada.
+      </p>
     </>
   );
 }

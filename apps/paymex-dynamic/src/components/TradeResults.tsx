@@ -6,9 +6,10 @@ import type { Category, CategoryKey } from "@/lib/agents/intent";
 import { checkAction, type ActionKind } from "@/lib/governance/policies";
 import { grossMargin, IVA_PCT, landedCost, type FreightMode } from "@/lib/trade/landed";
 import { christmasCutoff, exposureProfile, pruneSlow } from "@/lib/trade/risk";
-import { Tag } from "@/shared/components/Tag";
+import { Tag, type TagKind } from "@/shared/components/Tag";
 import { fmtMXN, fmtPct, fmtUSD } from "@/shared/lib/format";
 import { RiskModule } from "./RiskModule";
+import { PortDelay } from "./PortDelay";
 
 const FREIGHT = sourcing.freight as FreightMode[];
 const IMPORT_MODES = FREIGHT.filter((f) => f.id !== "terrestre");
@@ -17,6 +18,7 @@ const RATES = { rDomestic: 0.09, rForeign: 0.04, vol: 0.12 };
 const HORIZONS = [30, 60, 90] as const;
 const DATE_FMT: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" };
 const LOG_SIZE = 6;
+const DAY_MS = 86_400_000;
 
 export interface TradeSignals {
   pruned: string[];
@@ -52,15 +54,25 @@ function defaultOrderIso(now = new Date()): string {
   return toIso(now > oct15 ? oct15 : now);
 }
 
-function Panel({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+interface PanelProps {
+  n: number;
+  title: string;
+  /** Micro-encabezado: qué capacidad demuestra el paso. */
+  kicker: string;
+  tag?: TagKind;
+  children: React.ReactNode;
+}
+
+function Panel({ n, title, kicker, tag = "Escenario simulado", children }: PanelProps) {
   return (
     <section aria-labelledby={`panel-${n}`} className="anim-fade-up rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+      <p className="mb-1 font-mono text-[11px] uppercase tracking-wide text-kiilo dark:text-kiilo-light">Paso {n} · {kicker}</p>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 id={`panel-${n}`} className="text-lg font-semibold">
           <span className="mr-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-pm-deep font-mono text-sm text-white dark:bg-pm-accent dark:text-pm-ink">{n}</span>
           {title}
         </h3>
-        <Tag kind="Demostrativo" />
+        <Tag kind={tag} />
       </div>
       <div className="mt-4">{children}</div>
     </section>
@@ -139,7 +151,7 @@ export function TradeResults({ intent, categoryKey, category, qty, location, sta
   return (
     <div className="space-y-5">
       {stage >= 1 && (
-        <Panel n={1} title={`Descubre qué vender · «${intent}»`}>
+        <Panel n={1} kicker="Señal verificada de demanda" title={`Descubre qué vender · «${intent}»`}>
           <ul className="grid gap-4 md:grid-cols-3">
             {category.opportunities.map((o, i) => (
               <li key={o.name} className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
@@ -166,7 +178,7 @@ export function TradeResults({ intent, categoryKey, category, qty, location, sta
       )}
 
       {stage >= 2 && (
-        <Panel n={2} title="Encuentra dónde comprar · China, Turquía, Brasil, México">
+        <Panel n={2} kicker="Poda autoevolutiva de proveedores (restricción temporal < 15 dic)" title="Encuentra dónde comprar · China, Turquía, Brasil, México">
           <div className="mb-4 flex flex-wrap items-end gap-3 text-sm">
             <label className="flex flex-col gap-1">
               <span className="text-xs text-zinc-500">Fecha de pedido (simulación)</span>
@@ -236,7 +248,7 @@ export function TradeResults({ intent, categoryKey, category, qty, location, sta
       )}
 
       {stage >= 3 && (
-        <Panel n={3} title={`Costo puesto${location ? ` en ${location}` : " en México"} · ${supplier.country}`}>
+        <Panel n={3} kicker="Costo puesto en México + cobertura FX integrada en el margen" tag="Modelo Kiilonova" title={`Costo puesto${location ? ` en ${location}` : " en México"} · ${supplier.country}`}>
           <div className="grid gap-4 md:grid-cols-2">
             {supplier.alternatives.map(({ mode, cost }) => {
               const active = mode.id === supplier.mode.id;
@@ -283,11 +295,20 @@ export function TradeResults({ intent, categoryKey, category, qty, location, sta
             {supplier.orderQty} unidades · TC demostrativo {sourcing.fxRate.toFixed(2)} MXN/USD · margen neto sobre precio sin IVA, ya con el costo del forward a 60
             días · aranceles por validar con la fracción arancelaria real.
           </p>
+          <PortDelay
+            usdPayable={usdPayable}
+            spot={sourcing.fxRate}
+            rates={RATES}
+            slackDays={Math.floor((cutoff.getTime() - supplier.arrival.getTime()) / DAY_MS)}
+            netPrice={netPrice}
+            qty={supplier.orderQty}
+            netMargin={netMargin}
+          />
         </Panel>
       )}
 
       {stage >= 4 && (
-        <Panel n={4} title="Véndelo y protégelo">
+        <Panel n={4} kicker="Activación comercial (Shopify/WooCommerce) + puente vivo hacia Pay Mex Risk" title="Véndelo y protégelo">
           <div className="flex flex-wrap gap-2">
             <ActionBtn onClick={() => act("save", "Guardar")} disabled={killSwitch}>Guardar</ActionBtn>
             <ActionBtn onClick={() => act("request_quote", "Cotizar")} disabled={killSwitch}>Cotizar</ActionBtn>

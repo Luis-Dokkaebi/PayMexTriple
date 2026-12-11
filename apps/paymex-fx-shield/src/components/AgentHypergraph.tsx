@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SemanticCard, type SemanticState } from "@/shared/components/SemanticCard";
 
 const AGENTS = [
   { id: "A1", name: "Ingesta Actuarial", x: 90, y: 70 },
@@ -22,6 +23,16 @@ const SCRIPT: { at: number; agent: AgentId; text: string; edge?: number }[] = [
   { at: 2300, agent: "A5", text: "Respaldos verificados (SHA-256). Superficie de ataque rotada. Multifirma: 0 de 2 firmas humanas." },
   { at: 2900, agent: "A4", text: "Re-cobertura propuesta: permuta 50 % · ETF inverso 30 % · commodity 20 %." },
   { at: 3500, agent: "A4", text: "Orden en espera de aprobación humana (2 de 2 firmas). Ningún agente ejecuta solo." },
+];
+
+const SEMANTIC: SemanticState[] = [
+  {
+    signal: "A3 lee una nota de agencia: «cierre de frontera y aranceles de represalia» + salto de volatilidad intradía.",
+    hypothesis: "Régimen caótico: λ_max > 0 y H < 0.5. La cobertura estática subestima el golpe.",
+    action: "A3 → A4 rebalancea la cobertura; A1 → A5 sella respaldos antes de cualquier orden (multifirma pendiente).",
+    evidence: "noticia arancelaria (texto no estructurado) · volatilidad realizada 1 h · exposición abierta USD 1,000,000",
+    confidence: 0.78,
+  },
 ];
 
 function pos(id: AgentId) {
@@ -96,6 +107,11 @@ export function AgentHypergraph() {
           </p>
         ))}
         {startedAt && step === SCRIPT.length - 1 && <p className="mt-3 text-zinc-400">Topología restaurada al cerrar la orden. Todo queda en auditoría.</p>}
+        {step >= 3 && (
+          <div className="mt-3 font-sans">
+            <SemanticCard state={SEMANTIC[0]} title="Mini-recuadro semántico del choque" />
+          </div>
+        )}
       </div>
     </div>
   );
