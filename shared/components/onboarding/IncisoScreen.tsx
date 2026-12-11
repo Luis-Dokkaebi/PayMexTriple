@@ -48,7 +48,7 @@ export function IncisoScreen({ experience, demo, onOpenDesktop }: IncisoScreenPr
         <p className="mt-1 text-sm text-zinc-400">{content.tagline}</p>
       </header>
 
-      <div role="tablist" aria-label={`Secciones del Inciso ${content.code}`} onKeyDown={onKeyDown} className="sticky -top-5 z-10 -mx-5 flex gap-1 overflow-x-auto bg-[#0B1120]/95 px-5 py-2 backdrop-blur [scrollbar-width:none]">
+      <div role="tablist" aria-label={`Secciones del Inciso ${content.code}`} onKeyDown={onKeyDown} className="sticky -top-5 z-10 -mx-5 flex gap-1 overflow-x-auto bg-[#0B1120]/95 px-5 py-2 backdrop-blur [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {TABS.map((t) => (
           <button
             key={t.id}
