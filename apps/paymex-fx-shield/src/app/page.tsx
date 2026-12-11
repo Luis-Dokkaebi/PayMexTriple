@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/shared/components/SiteHeader";
+import { StartHere } from "@/shared/components/onboarding/StartHere";
 import { Card, PrecisionNote, Section } from "@/shared/components/Section";
 import { LegalFooter } from "@/shared/components/LegalFooter";
 import { Tag } from "@/shared/components/Tag";
@@ -59,6 +60,7 @@ export default function Home() {
         }
       />
       <main id="contenido">
+        <StartHere experience="A" />
         {/* Hero */}
         <section className="relative overflow-hidden bg-pm-deep px-4 pb-24 pt-20 text-pm-paper">
           <HeroGlyph />

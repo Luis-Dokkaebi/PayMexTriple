@@ -19,7 +19,7 @@ Tres sitios independientes de Pay Mex, construidos a partir de la especificació
 
 ```bash
 npm install
-npm test            # 55 pruebas unitarias (shared + lógica de Link C)
+npm test            # 185 pruebas unitarias (shared + lógica de los tres links)
 npm run coverage
 npm run sync        # copia shared/ a las tres apps después de editarlo
 cd apps/paymex-dynamic && npm install && npm run dev
@@ -32,6 +32,16 @@ Cada app se despliega por separado desde su carpeta:
 ```bash
 cd apps/paymex-fx-shield && npx vercel deploy --prod
 ```
+
+## Empieza aquí: teléfono, guía y video (C, B y A)
+
+El primer bloque de los tres sitios es `shared/components/onboarding/StartHere.tsx`, con:
+
+- **Ver como aplicación del teléfono** (`PhoneAppModal.tsx`): teléfono de 440 px en escritorio y pantalla completa en móvil. Siete pantallas (Inicio, Operación, Exposición, Escenarios, Alternativas, Resumen, Seguimiento), botones Cerrar, Volver a escritorio y Reiniciar demo. Rótulo «Vista de demostración». La solicitud de revisión pide confirmación y no se envía a nadie; cotización, confirmación y conciliación aparecen como «No disponible».
+- **Cómo usar la plataforma** (`HowToGuide.tsx`): 12 pasos con barra de progreso, Anterior / Siguiente / Saltar guía / Volver al inicio, glosario visible y ejemplo precargado. Cada paso dice si está disponible, simulado o no implementado. El avance no se guarda fuera de la página.
+- **Video «Cómo Pay Mex calcula el riesgo cambiario»** (`ExplainerVideo.tsx`): no hay video grabado; se muestra «Video explicativo en preparación», guion, storyboard y transcripción. El reproductor (reproducir/pausar, subtítulos WebVTT derivados del guion, volumen y pantalla completa) se activa al definir `NEXT_PUBLIC_PAYMEX_EXPLAINER_VIDEO_URL` con un MP4 por HTTPS o una ruta local `/…mp4`, y volver a compilar.
+
+La lógica pura vive en `shared/lib/onboarding/` (guía, estado del teléfono, guion del video) y tiene pruebas en `onboarding.test.ts`.
 
 ## Reglas de contenido aplicadas
 
