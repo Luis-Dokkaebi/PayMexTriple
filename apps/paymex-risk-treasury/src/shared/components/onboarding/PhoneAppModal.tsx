@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useReducer, useRef, type ComponentType } from "react";
+import { BRAND_NAME, BrandMark, BrandWordmark } from "../Brand";
 import { SIM_LABEL } from "../../lib/fxcenter/case";
 import { analyzeOperation } from "../../lib/fxcenter/engine";
 import { indicativePremium } from "../../lib/fxcenter/premium";
@@ -78,6 +79,7 @@ export function PhoneAppModal({ open, onClose, profile }: PhoneAppModalProps) {
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="phone-app-title" tabIndex={-1} className="anim-fade-up flex h-full flex-col text-zinc-100 outline-none">
         <header className="flex flex-wrap items-center gap-1.5 border-b border-white/10 bg-[#070B14] px-3 py-2 sm:gap-2 sm:px-6">
           {/* En móvil el título solo se anuncia: el espacio vertical es para la app. */}
+          <BrandMark className="hidden h-7 w-auto text-white sm:block" />
           <h2 id="phone-app-title" className="sr-only sm:not-sr-only sm:mr-auto sm:text-base sm:font-semibold">
             {profile.product} · <span className="text-zinc-400">vista de teléfono</span>
           </h2>
@@ -97,10 +99,7 @@ export function PhoneAppModal({ open, onClose, profile }: PhoneAppModalProps) {
                 <span>5G · 82 %</span>
               </div>
               <div className="flex items-center justify-between gap-2 px-4 pb-2 pt-2">
-                <p className="flex items-center gap-2 text-sm font-semibold">
-                  <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-400 font-mono text-[11px] font-bold text-[#070B14]">PM</span>
-                  Pay Mex
-                </p>
+                <BrandWordmark className="h-4 w-auto text-white" title={BRAND_NAME} />
                 <p className="rounded-full border border-amber-400/60 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-200">DEMO · SIMULACIÓN</p>
               </div>
               <nav aria-label="Pantallas de la app" className="border-b border-white/10 px-2 pb-2">

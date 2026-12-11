@@ -1,3 +1,5 @@
+<p><img src="brand/paymex-btc-logotipo.svg" alt="Paymex BTC" width="360"></p>
+
 # PayMexTriple
 
 Tres sitios independientes de Pay Mex, construidos a partir de la especificación «Pay Mex · Especificación para 3 links independientes (Vercel)». Cada uno es un proyecto Next.js 15 propio, desplegado como proyecto separado en Vercel.
