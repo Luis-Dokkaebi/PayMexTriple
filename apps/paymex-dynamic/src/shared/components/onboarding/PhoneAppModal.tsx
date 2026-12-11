@@ -96,9 +96,9 @@ export function PhoneAppModal({ open, onClose, profile, incisoDemo }: PhoneAppMo
           </div>
         </header>
 
-        <div className="flex min-h-0 flex-1 justify-center gap-12 overflow-hidden lg:items-center lg:overflow-y-auto lg:px-8 lg:py-6">
+        <div className="flex min-h-0 flex-1 justify-center gap-12 overflow-hidden [scrollbar-color:rgba(255,255,255,.15)_transparent] [scrollbar-width:thin] lg:items-start lg:overflow-y-auto lg:px-8 lg:py-6 lg:[@media(max-height:800px)]:py-3">
           {/* Teléfono: con marco en escritorio, pantalla completa en móvil. */}
-          <div data-phone-frame className="relative flex h-full w-full min-w-0 flex-col lg:h-[min(860px,calc(100dvh-112px))] lg:w-[420px] lg:shrink-0 lg:rounded-[60px] lg:bg-gradient-to-b lg:from-zinc-600 lg:via-zinc-800 lg:to-zinc-700 lg:p-[3px] lg:shadow-[0_50px_120px_-40px_rgba(56,189,248,0.45)]">
+          <div data-phone-frame className="relative flex h-full w-full min-w-0 flex-col lg:my-auto lg:h-[min(860px,calc(100dvh-112px))] lg:w-[420px] lg:shrink-0 lg:[@media(max-height:800px)]:h-[calc(100dvh-92px)] lg:[@media(max-height:800px)]:w-[400px] lg:rounded-[60px] lg:bg-gradient-to-b lg:from-zinc-600 lg:via-zinc-800 lg:to-zinc-700 lg:p-[3px] lg:shadow-[0_50px_120px_-40px_rgba(56,189,248,0.45)]">
             {/* Botones laterales decorativos. */}
             <span aria-hidden className="absolute -left-[3px] top-[120px] hidden h-8 w-[3px] rounded-l bg-zinc-700 lg:block" />
             <span aria-hidden className="absolute -left-[3px] top-[170px] hidden h-14 w-[3px] rounded-l bg-zinc-700 lg:block" />
@@ -106,16 +106,13 @@ export function PhoneAppModal({ open, onClose, profile, incisoDemo }: PhoneAppMo
             <div className="flex h-full min-h-0 flex-col lg:rounded-[57px] lg:bg-black lg:p-[10px]">
               <div className="relative flex h-full min-h-0 flex-col overflow-hidden bg-[#0B1120] lg:rounded-[47px]">
                 <StatusBar />
-                <div className="flex items-center justify-between gap-2 px-5 pb-3 pt-3 lg:pt-1">
-                  <BrandWordmark className="h-[15px] w-auto text-white" title={BRAND_NAME} />
-                  <p className="rounded-full border border-amber-400/60 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">Vista de demostración</p>
-                </div>
-                <nav aria-label="Pantallas de la app" className="border-b border-white/10 px-5 pb-3">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <p className="text-[13px] font-semibold text-white" aria-hidden>{screenLabel(PHONE_SCREENS[current].id, PHONE_SCREENS[current].label)}</p>
-                    <p className="text-xs tabular-nums text-zinc-500" aria-hidden>{current + 1} de {PHONE_SCREENS.length}</p>
+                <nav aria-label="Pantallas de la app" className="border-b border-white/10 px-5 pb-2.5 pt-3 lg:pt-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <BrandWordmark className="h-[14px] w-auto text-white" title={BRAND_NAME} />
+                    <p className="rounded-full border border-amber-400/60 bg-amber-400/10 px-2 py-0.5 text-[10.5px] font-semibold text-amber-200">Vista de demostración</p>
                   </div>
-                  <ol className="mt-1.5 flex gap-1">
+                  <div className="mt-2.5 flex items-center gap-3">
+                  <ol className="flex flex-1 gap-1">
                     {PHONE_SCREENS.map((s, i) => (
                       <li key={s.id} className="min-w-0 flex-1">
                         <button
@@ -130,8 +127,10 @@ export function PhoneAppModal({ open, onClose, profile, incisoDemo }: PhoneAppMo
                       </li>
                     ))}
                   </ol>
+                  <p className="shrink-0 text-xs tabular-nums text-zinc-500" aria-hidden>{current + 1}/{PHONE_SCREENS.length}</p>
+                  </div>
                 </nav>
-                <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5" aria-live="polite">
+                <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-live="polite">
                   {computed.error && <p role="alert" className="mb-3 rounded-xl border border-red-400/60 p-3 text-sm text-red-200">{computed.error}</p>}
                   {state.screen === "inciso" ? (
                     <IncisoScreen experience={profile.id} demo={incisoDemo} onOpenDesktop={openDesktop} />
@@ -144,28 +143,28 @@ export function PhoneAppModal({ open, onClose, profile, incisoDemo }: PhoneAppMo
                     })()
                   )}
                 </div>
-                <div className="grid grid-cols-[auto_1fr] gap-2 border-t border-white/10 bg-[#0B1120] px-4 pb-3 pt-3 lg:pb-2">
-                  <button type="button" onClick={() => dispatch({ type: "back" })} disabled={current === 0} className="min-h-12 rounded-2xl bg-white/[0.07] px-4 text-sm font-semibold text-zinc-100 hover:bg-white/[0.12] disabled:opacity-35">← Atrás</button>
-                  <button type="button" onClick={() => dispatch({ type: "next" })} disabled={current === PHONE_SCREENS.length - 1} className="min-h-12 rounded-2xl bg-sky-400 px-4 text-sm font-bold text-[#070B14] hover:bg-sky-300 disabled:bg-white/[0.07] disabled:text-zinc-500">
+                <div className="relative grid grid-cols-[auto_1fr] gap-2 border-t border-white/10 bg-[#0B1120] px-4 pb-3 pt-3 before:pointer-events-none before:absolute before:inset-x-0 before:-top-8 before:h-8 before:bg-gradient-to-t before:from-[#0B1120] lg:pb-2 [@media(max-height:800px)]:pt-2">
+                  <button type="button" onClick={() => dispatch({ type: "back" })} disabled={current === 0} className="min-h-12 rounded-2xl bg-white/[0.07] [@media(max-height:800px)]:min-h-11 px-4 text-sm font-semibold text-zinc-100 hover:bg-white/[0.12] disabled:opacity-35">← Atrás</button>
+                  <button type="button" onClick={() => dispatch({ type: "next" })} disabled={current === PHONE_SCREENS.length - 1} className="min-h-12 rounded-2xl bg-sky-400 [@media(max-height:800px)]:min-h-11 px-4 text-sm font-bold text-[#070B14] hover:bg-sky-300 disabled:bg-white/[0.07] disabled:text-zinc-500">
                     Siguiente →
                   </button>
                 </div>
-                <span aria-hidden className="mx-auto mb-2 hidden h-1 w-32 rounded-full bg-white/50 lg:block" />
+                <span aria-hidden className="mx-auto mb-2 hidden h-1 w-32 shrink-0 rounded-full bg-white/50 lg:block [@media(max-height:800px)]:mb-1.5" />
               </div>
             </div>
           </div>
 
           {/* Explicación del flujo: solo en escritorio, para no duplicar en el teléfono real. */}
-          <aside aria-label="Cómo funciona este flujo" className="hidden max-w-md lg:block">
+          <aside aria-label="Cómo funciona este flujo" className="hidden max-w-md lg:my-auto lg:block">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-300">{profile.audience}</p>
-            <p className="mt-2 text-2xl font-bold leading-snug">{profile.goal}</p>
-            <ol className="relative mt-6 space-y-1 border-l border-white/10 pl-5">
+            <p className="mt-2 text-2xl font-bold leading-snug [@media(max-height:800px)]:text-xl">{profile.goal}</p>
+            <ol className="relative mt-6 space-y-1 border-l border-white/10 pl-5 [@media(max-height:800px)]:mt-4 [@media(max-height:800px)]:space-y-0">
               {PHONE_SCREENS.map((s, i) => {
                 const active = s.id === state.screen;
                 return (
                   <li key={s.id} className="relative">
                     <span aria-hidden className={`absolute -left-[26px] top-3 h-2.5 w-2.5 rounded-full ring-4 ring-[#03060C] ${active ? "bg-sky-400" : i < current ? "bg-sky-400/50" : "bg-zinc-700"}`} />
-                    <div className={`rounded-xl px-3 py-2 transition-colors ${active ? "bg-sky-400/10" : ""}`}>
+                    <div className={`rounded-xl px-3 py-2 transition-colors [@media(max-height:800px)]:py-1.5 ${active ? "bg-sky-400/10" : ""}`}>
                       <p className={`text-sm font-semibold ${active ? "text-white" : "text-zinc-400"}`}>
                         <span className="mr-2 text-xs tabular-nums text-zinc-500">{String(i + 1).padStart(2, "0")}</span>
                         {screenLabel(s.id, s.label)}
@@ -176,7 +175,7 @@ export function PhoneAppModal({ open, onClose, profile, incisoDemo }: PhoneAppMo
                 );
               })}
             </ol>
-            <p className="mt-6 rounded-xl border border-white/10 p-3 text-xs leading-relaxed text-zinc-400">
+            <p className="mt-6 rounded-xl border border-white/10 p-3 text-xs leading-relaxed text-zinc-400 [@media(max-height:800px)]:mt-4">
               Esta vista no es una aplicación instalada ni está conectada a bancos o contrapartes. Calcula en tu navegador; no guarda ni envía datos. {SIM_LABEL}.
             </p>
           </aside>
@@ -198,9 +197,9 @@ function HeaderButton({ label, short, icon, onClick }: { label: string; short: s
 /** Barra de estado decorativa del teléfono (solo con marco, en escritorio). */
 function StatusBar() {
   return (
-    <div aria-hidden className="relative hidden h-12 shrink-0 items-center justify-between px-8 pt-1 text-[15px] font-semibold text-white lg:flex">
+    <div aria-hidden className="relative hidden h-12 shrink-0 items-center justify-between px-8 pt-1 text-[15px] font-semibold text-white lg:flex [@media(max-height:800px)]:h-10 [@media(max-height:800px)]:text-[14px]">
       <span className="tabular-nums">9:41</span>
-      <span className="absolute left-1/2 top-2.5 h-[30px] w-[112px] -translate-x-1/2 rounded-full bg-black" />
+      <span className="absolute left-1/2 top-2.5 h-[30px] w-[112px] -translate-x-1/2 rounded-full bg-black [@media(max-height:800px)]:top-2 [@media(max-height:800px)]:h-[26px] [@media(max-height:800px)]:w-[96px]" />
       <span className="flex items-center gap-1.5">
         <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1" /><rect x="4.5" y="5" width="3" height="6" rx="1" /><rect x="9" y="2.5" width="3" height="8.5" rx="1" /><rect x="13.5" y="0" width="3" height="11" rx="1" /></svg>
         <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.1A9 9 0 0 0 7.5.6 9 9 0 0 0 1.1 3.2l1.1 1.1a7.5 7.5 0 0 1 5.3-2.1Zm0 3.2c1.2 0 2.3.5 3.1 1.2l1.1-1.1a6 6 0 0 0-8.4 0l1.1 1.1c.8-.8 1.9-1.2 3.1-1.2Zm0 3.1c-.5 0-.9.2-1.2.5l1.2 1.4 1.2-1.4c-.3-.3-.7-.5-1.2-.5Z" /></svg>
