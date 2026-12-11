@@ -3,6 +3,7 @@ import { analyzeOperation } from "../fxcenter/engine";
 import { GLOSSARY } from "../fxcenter/glossary";
 import { EXPERIENCE_PROFILES } from "./experience";
 import { GUIDE_LENGTH, GUIDE_STEPS, clampStep, guideProgress, isLastStep, nextStep, previousStep, statusSummary } from "./guide";
+import { INCISOS, openShockEdges, visibleShockLog } from "./incisos";
 import { INITIAL_PHONE_STATE, PHONE_SCREENS, phoneReducer, toOperationInput, trackingItems, validateDraft, type PhoneState } from "./phone";
 import { VIDEO_SCENES, VIDEO_TARGET_SECONDS, resolveVideoSource, toWebVTT, totalDuration, transcript } from "./video";
 
@@ -62,8 +63,8 @@ describe("perfiles por experiencia", () => {
 });
 
 describe("aplicación del teléfono (demo)", () => {
-  it("tiene las 7 pantallas pedidas", () => {
-    expect(PHONE_SCREENS.map((s) => s.label)).toEqual(["Inicio", "Operación", "Exposición", "Escenarios", "Alternativas", "Resumen", "Seguimiento"]);
+  it("tiene las 7 pantallas pedidas más la del Inciso de cada link", () => {
+    expect(PHONE_SCREENS.map((s) => s.label)).toEqual(["Inicio", "Inciso", "Operación", "Exposición", "Escenarios", "Alternativas", "Resumen", "Seguimiento"]);
   });
 
   it("arranca con el ejemplo precargado y válido", () => {
@@ -75,7 +76,7 @@ describe("aplicación del teléfono (demo)", () => {
     expect(phoneReducer(INITIAL_PHONE_STATE, { type: "back" }).screen).toBe("inicio");
     const last = phoneReducer(INITIAL_PHONE_STATE, { type: "go", screen: "seguimiento" });
     expect(phoneReducer(last, { type: "next" }).screen).toBe("seguimiento");
-    expect(phoneReducer(INITIAL_PHONE_STATE, { type: "next" }).screen).toBe("operacion");
+    expect(phoneReducer(INITIAL_PHONE_STATE, { type: "next" }).screen).toBe("inciso");
   });
 
   it("explica cómo corregir un monto o plazo inválido y no cambia el cálculo", () => {
@@ -178,5 +179,49 @@ describe("video explicativo", () => {
     expect(resolveVideoSource("javascript:alert(1)//.mp4")).toBeNull();
     expect(resolveVideoSource("//evil.example.com/v.mp4")).toBeNull();
     expect(resolveVideoSource("https://cdn.example.com/v.webm")).toBeNull();
+  });
+});
+
+describe("Incisos A, B y C en el teléfono", () => {
+  it("hay un Inciso por link, con tesis, 3 hipótesis y 3 teoremas", () => {
+    (["A", "B", "C"] as const).forEach((k) => {
+      const c = INCISOS[k];
+      expect(c.code).toBe(k);
+      expect(c.thesis.length).toBeGreaterThan(80);
+      expect(c.hypotheses).toHaveLength(3);
+      expect(c.theorems.map((t) => t.id)).toEqual([1, 2, 3].map((n) => `${k}.${n}`));
+      Object.values(c.anchors).forEach((a) => expect(a).toMatch(/^#[a-z0-9-]+$/));
+    });
+  });
+
+  it("todas las aristas apuntan a agentes que existen", () => {
+    Object.values(INCISOS).forEach((c) => {
+      const ids = new Set(c.agents.map((a) => a.id));
+      [...c.baseEdges, ...c.shock.edges].forEach(([from, to]) => {
+        expect(ids.has(from)).toBe(true);
+        expect(ids.has(to)).toBe(true);
+      });
+    });
+  });
+
+  it("el choque abre las aristas que pide cada documento", () => {
+    expect(INCISOS.A.shock.edges).toEqual(expect.arrayContaining([["A3", "A4"], ["A1", "A5"]]));
+    expect(INCISOS.B.shock.edges.some(([f, t]) => f === "FX-05" && t === "FX-06")).toBe(true);
+    expect(INCISOS.B.shock.edges.some(([f, t]) => f === "FX-04" && t === "FX-07")).toBe(true);
+    expect(INCISOS.C.shock.edges).toEqual(expect.arrayContaining([["A", "B"], ["B", "R"]]));
+  });
+
+  it("revela aristas y log paso a paso sin salirse del rango", () => {
+    const c = INCISOS.A;
+    expect(openShockEdges(c, 0)).toHaveLength(0);
+    expect(openShockEdges(c, 2)).toHaveLength(2);
+    expect(openShockEdges(c, 99)).toHaveLength(c.shock.edges.length);
+    expect(visibleShockLog(c, -1)).toHaveLength(0);
+    expect(visibleShockLog(c, 99)).toHaveLength(c.shock.log.length);
+  });
+
+  it("no promete garantías: el capital conservado de A se presenta como hipótesis", () => {
+    expect(INCISOS.A.hypotheses[2]).toMatch(/hipótesis/);
+    Object.values(INCISOS).forEach((c) => expect(`${c.thesis} ${c.hypotheses.join(" ")}`).not.toMatch(/garantiza(mos)? /i));
   });
 });

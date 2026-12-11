@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { EXPERIENCE_PROFILES, type Experience } from "../../lib/onboarding/experience";
 import { VIDEO_SUBTITLE, VIDEO_TITLE, resolveVideoSource } from "../../lib/onboarding/video";
 import { ExplainerVideo } from "./ExplainerVideo";
@@ -16,7 +16,7 @@ const VIDEO_SRC = resolveVideoSource(process.env.NEXT_PUBLIC_PAYMEX_EXPLAINER_VI
 const STORY = ["Entender la operación", "Medir el riesgo", "Comparar alternativas", "Documentar la decisión"] as const;
 
 /** Primer bloque de cada sitio: video explicativo, vista de teléfono y guía de uso, iguales en C, B y A. */
-export function StartHere({ experience }: { experience: Experience }) {
+export function StartHere({ experience, incisoDemo }: { experience: Experience; incisoDemo?: ReactNode }) {
   const profile = EXPERIENCE_PROFILES[experience];
   const [phoneOpen, setPhoneOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
@@ -62,7 +62,7 @@ export function StartHere({ experience }: { experience: Experience }) {
           <ExplainerVideo src={VIDEO_SRC} />
         </div>
       </div>
-      <PhoneAppModal open={phoneOpen} onClose={closePhone} profile={profile} />
+      <PhoneAppModal open={phoneOpen} onClose={closePhone} profile={profile} incisoDemo={incisoDemo} />
       <HowToGuide open={guideOpen} onClose={closeGuide} step={guideStep} onStep={setGuideStep} profile={profile} onOpenPhone={openPhoneFromGuide} />
     </section>
   );

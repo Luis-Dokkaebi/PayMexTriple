@@ -26,7 +26,7 @@ const signed = (n: number) => `${n >= 0 ? "+" : ""}${fmtMXN(n)}`;
 function ScreenTitle({ eyebrow, children }: { eyebrow: string; children: ReactNode }) {
   return (
     <header className="mb-4">
-      <p className="font-mono text-[11px] uppercase tracking-wider text-sky-300">{eyebrow}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sky-300">{eyebrow}</p>
       <h3 className="mt-1 text-2xl font-bold leading-tight text-white">{children}</h3>
     </header>
   );
@@ -35,7 +35,7 @@ function ScreenTitle({ eyebrow, children }: { eyebrow: string; children: ReactNo
 function SourceLine({ analysis }: { analysis: FxAnalysis }) {
   return (
     <p className="text-xs leading-relaxed text-zinc-400">
-      Tipo de referencia <span className="font-mono text-zinc-200">{analysis.reference.toFixed(4)} MXN/{analysis.input.currency}</span> · {DATA_SOURCE} · {AS_OF_LABEL}.
+      Tipo de referencia <span className="tabular-nums text-zinc-200">{analysis.reference.toFixed(4)} MXN/{analysis.input.currency}</span> · {DATA_SOURCE} · {AS_OF_LABEL}.
     </p>
   );
 }
@@ -49,8 +49,8 @@ export function HomeScreen({ dispatch, profile }: ScreenProps) {
         {PHONE_SCREENS.slice(1).map((s, i) => (
           <li key={s.id}>
             <button type="button" onClick={() => dispatch({ type: "go", screen: s.id })} className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 text-left text-sm text-zinc-200 hover:border-sky-400/50">
-              <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sky-400/15 font-mono text-xs text-sky-200">{i + 1}</span>
-              {s.label}
+              <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sky-400/15 tabular-nums text-xs text-sky-200">{i + 1}</span>
+              {s.id === "inciso" ? `Inciso ${profile.id} · el documento en formato app` : s.label}
             </button>
           </li>
         ))}
@@ -67,7 +67,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 export function OperationScreen({ state, dispatch, analysis }: ScreenProps) {
   const { draft, errors } = state;
-  const input = "mt-1 min-h-12 w-full rounded-xl border border-white/15 bg-[#0B1120] px-3 font-mono text-base text-zinc-100 aria-[invalid=true]:border-red-400";
+  const input = "mt-1 min-h-12 w-full rounded-xl border border-white/15 bg-[#0B1120] px-3 tabular-nums text-base text-zinc-100 aria-[invalid=true]:border-red-400";
   const label = "block text-sm font-medium text-zinc-300";
   return (
     <form
@@ -122,9 +122,9 @@ export function ExposureScreen({ analysis, profile, dispatch }: ScreenProps) {
       <ScreenTitle eyebrow="Paso 2 · Exposición">Tu operación vale hoy {fmtMXN(analysis.exposureMxn)}</ScreenTitle>
       <section className={CARD} aria-label="Resumen de exposición">
         <p className="text-xs uppercase tracking-wide text-zinc-400">{side === "import" ? "Pago" : "Cobro"} en {dueDays} días</p>
-        <p className="mt-1 font-mono text-3xl font-semibold text-white">{amount.toLocaleString("es-MX")} <span className="text-lg text-zinc-400">{currency}</span></p>
+        <p className="mt-1 tabular-nums text-3xl font-semibold text-white">{amount.toLocaleString("es-MX")} <span className="text-lg text-zinc-400">{currency}</span></p>
         <p className="mt-3 rounded-xl bg-amber-400/10 p-3 text-sm text-amber-100">
-          Si el {currency}/MXN {side === "import" ? "sube" : "baja"} 1 %, {side === "import" ? "pagarías" : "recibirías"} <strong className="font-mono">{fmtMXN(onePct)}</strong> {side === "import" ? "más" : "menos"}.
+          Si el {currency}/MXN {side === "import" ? "sube" : "baja"} 1 %, {side === "import" ? "pagarías" : "recibirías"} <strong className="tabular-nums">{fmtMXN(onePct)}</strong> {side === "import" ? "más" : "menos"}.
         </p>
       </section>
       {profile.showAdvancedMetrics && (
@@ -135,7 +135,7 @@ export function ExposureScreen({ analysis, profile, dispatch }: ScreenProps) {
             ["VaR 95 % sin cubrir", fmtMXN(analysis.tail.var95)],
             ["ES 95 % sin cubrir", fmtMXN(analysis.tail.es95)],
           ].map(([k, v]) => (
-            <div key={k} className={CARD}><dt className="text-xs text-zinc-400">{k}</dt><dd className="mt-1 font-mono text-zinc-100">{v}</dd></div>
+            <div key={k} className={CARD}><dt className="text-xs text-zinc-400">{k}</dt><dd className="mt-1 tabular-nums text-zinc-100">{v}</dd></div>
           ))}
         </dl>
       )}
@@ -162,8 +162,8 @@ export function ScenariosScreen({ analysis, dispatch, profile }: ScreenProps) {
         return (
           <article key={r.key} className={`rounded-2xl border p-4 ${r.tone}`}>
             <p className={`text-xs font-semibold uppercase tracking-wide ${r.text}`}>{r.label}</p>
-            <p className="mt-1 text-sm text-zinc-300">{verb} <strong className="font-mono text-lg text-white">{fmtMXN(p.valueMxn)}</strong></p>
-            <p className="mt-1 text-xs text-zinc-400">Tipo {p.rate.toFixed(4)} · vs. hoy <span className="font-mono">{signed(p.vsReferenceMxn)}</span> · vs. presupuesto <span className="font-mono">{signed(p.vsBudgetMxn)}</span></p>
+            <p className="mt-1 text-sm text-zinc-300">{verb} <strong className="tabular-nums text-lg text-white">{fmtMXN(p.valueMxn)}</strong></p>
+            <p className="mt-1 text-xs text-zinc-400">Tipo {p.rate.toFixed(4)} · vs. hoy <span className="tabular-nums">{signed(p.vsReferenceMxn)}</span> · vs. presupuesto <span className="tabular-nums">{signed(p.vsBudgetMxn)}</span></p>
           </article>
         );
       })}
@@ -192,10 +192,10 @@ function StrategyRow({ s, side, showAdvanced }: { s: StrategyResult; side: "impo
       <p className="font-semibold text-white">{s.name}</p>
       <p className="mt-1 text-xs text-zinc-400">{s.instrument}</p>
       <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
-        <dt className="text-zinc-400">Costo inicial</dt><dd className="text-right font-mono text-zinc-100">{fmtMXN(s.upfrontMxn)}</dd>
-        <dt className="text-zinc-400">{side === "import" ? "Costo" : "Ingreso"} adverso</dt><dd className="text-right font-mono text-zinc-100">{fmtMXN(s.outcomes.adverse)}</dd>
-        {s.residualRatio !== null && (<><dt className="text-zinc-400">Riesgo que queda</dt><dd className="text-right font-mono text-zinc-100">{fmtPct(s.residualRatio, 0)}</dd></>)}
-        {showAdvanced && s.tail && (<><dt className="text-zinc-400">ES 95 %</dt><dd className="text-right font-mono text-zinc-100">{fmtMXN(s.tail.es95)}</dd></>)}
+        <dt className="text-zinc-400">Costo inicial</dt><dd className="text-right tabular-nums text-zinc-100">{fmtMXN(s.upfrontMxn)}</dd>
+        <dt className="text-zinc-400">{side === "import" ? "Costo" : "Ingreso"} adverso</dt><dd className="text-right tabular-nums text-zinc-100">{fmtMXN(s.outcomes.adverse)}</dd>
+        {s.residualRatio !== null && (<><dt className="text-zinc-400">Riesgo que queda</dt><dd className="text-right tabular-nums text-zinc-100">{fmtPct(s.residualRatio, 0)}</dd></>)}
+        {showAdvanced && s.tail && (<><dt className="text-zinc-400">ES 95 %</dt><dd className="text-right tabular-nums text-zinc-100">{fmtMXN(s.tail.es95)}</dd></>)}
         <dt className="text-zinc-400">Garantía</dt><dd className="text-right text-zinc-200">{s.collateral}</dd>
       </dl>
     </li>
@@ -229,7 +229,7 @@ export function SummaryScreen({ state, analysis, premium, dispatch, onDownloadRe
           ["Escenario adverso vs. hoy", signed(analysis.scenarios.adverse.vsReferenceMxn)],
           ["Prima indicativa de opción", `${fmtMXN(premium.totalMxn)} (no vinculante)`],
         ].map(([k, v]) => (
-          <div key={k} className="flex items-start justify-between gap-3"><dt className="text-zinc-400">{k}</dt><dd className="text-right font-mono text-zinc-100">{v}</dd></div>
+          <div key={k} className="flex items-start justify-between gap-3"><dt className="text-zinc-400">{k}</dt><dd className="text-right tabular-nums text-zinc-100">{v}</dd></div>
         ))}
       </dl>
       <p className="text-xs leading-relaxed text-zinc-400">{GLOSSARY.premiumInsurance} {GLOSSARY.serviceFee}</p>
@@ -280,7 +280,7 @@ export function TrackingScreen({ state }: ScreenProps) {
           </li>
         ))}
       </ol>
-      <p className="text-center font-mono text-[11px] text-amber-300">{SIM_LABEL}</p>
+      <p className="text-center tabular-nums text-[11px] text-amber-300">{SIM_LABEL}</p>
     </div>
   );
 }

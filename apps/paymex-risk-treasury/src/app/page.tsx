@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/shared/components/SiteHeader";
 import { StartHere } from "@/shared/components/onboarding/StartHere";
+import { IncisoPhoneDemo } from "@/components/IncisoPhoneDemo";
 import { Card, Section } from "@/shared/components/Section";
 import { LegalFooter } from "@/shared/components/LegalFooter";
 import { Tag } from "@/shared/components/Tag";
@@ -69,7 +70,7 @@ export default function Home() {
     <>
       <SiteHeader product="Risk & Treasury" nav={NAV} badge="Nueva línea de producto propuesta" />
       <main id="contenido">
-        <StartHere experience="B" />
+        <StartHere experience="B" incisoDemo={<IncisoPhoneDemo />} />
         <section className="bg-pm-deep px-4 pb-24 pt-20 text-pm-paper">
           <div className="mx-auto max-w-6xl">
             <span className="inline-block rounded-full bg-cobalt px-3 py-1 text-xs font-semibold text-white">Nueva línea de producto propuesta · Powered by Kiilonova</span>
