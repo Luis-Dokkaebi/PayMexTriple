@@ -13,6 +13,7 @@ import { OpenDecision } from "@/components/OpenDecision";
 import { FeynmanButton } from "@/shared/components/ExecHeader";
 import { MaturityLadder } from "@/shared/components/MaturityLadder";
 import { RiskCalculator } from "@/components/RiskCalculator";
+import { OrquestacionN4 } from "@/shared/components/OrquestacionN4";
 
 const NAV = [
   { href: "#demo", label: "Demo" },
@@ -77,6 +78,7 @@ export default function Home() {
         }
       />
       <main id="contenido">
+        <OrquestacionN4 sitio="Pay Mex Triple · Dynamic" modulo="Agentes recursivos y autoevolución" />
         <StartHere experience="C" incisoDemo={<IncisoPhoneDemo />} />
         <DynamicDemo />
         <RiskCalculator />
