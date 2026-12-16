@@ -19,6 +19,7 @@ import { ExecHeader } from "@/shared/components/ExecHeader";
 import { MaturityLadder } from "@/shared/components/MaturityLadder";
 import { QuantCenter } from "@/components/QuantCenter";
 import { OrquestacionN4 } from "@/shared/components/OrquestacionN4";
+import { VentureN4 } from "@/shared/components/VentureN4";
 
 const NAV = [
   { href: "#centro", label: "Centro FX" },
@@ -62,6 +63,7 @@ export default function Home() {
         }
       />
       <main id="contenido">
+        <VentureN4 venture="13A" />
         <OrquestacionN4 sitio="Pay Mex Triple · FX Shield" modulo="Cobertura FX y motor de Markov" />
         <StartHere experience="A" incisoDemo={<IncisoPhoneDemo />} />
         {/* Hero */}
