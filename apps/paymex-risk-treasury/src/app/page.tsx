@@ -16,6 +16,7 @@ import { HypothesisThesis } from "@/shared/components/HypothesisThesis";
 import { MaturityLadder } from "@/shared/components/MaturityLadder";
 import { TreasuryCenter } from "@/components/TreasuryCenter";
 import { OrquestacionN4 } from "@/shared/components/OrquestacionN4";
+import { DualidadN4 } from "@/shared/components/DualidadN4";
 import { VentureN4 } from "@/shared/components/VentureN4";
 
 const NAV = [
@@ -74,6 +75,7 @@ export default function Home() {
       <main id="contenido">
         <VentureN4 venture="13B" />
         <OrquestacionN4 sitio="Pay Mex Triple · Risk & Treasury" modulo="Riesgo y tesorería" />
+        <DualidadN4 sitio="Pay Mex Triple · Risk & Treasury" modulo="Riesgo y tesorería" />
         <StartHere experience="B" incisoDemo={<IncisoPhoneDemo />} />
         <section className="bg-pm-deep px-4 pb-24 pt-20 text-pm-paper">
           <div className="mx-auto max-w-6xl">

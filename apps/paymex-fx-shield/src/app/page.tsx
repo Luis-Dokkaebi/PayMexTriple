@@ -19,6 +19,7 @@ import { ExecHeader } from "@/shared/components/ExecHeader";
 import { MaturityLadder } from "@/shared/components/MaturityLadder";
 import { QuantCenter } from "@/components/QuantCenter";
 import { OrquestacionN4 } from "@/shared/components/OrquestacionN4";
+import { DualidadN4 } from "@/shared/components/DualidadN4";
 import { VentureN4 } from "@/shared/components/VentureN4";
 
 const NAV = [
@@ -65,6 +66,7 @@ export default function Home() {
       <main id="contenido">
         <VentureN4 venture="13A" />
         <OrquestacionN4 sitio="Pay Mex Triple · FX Shield" modulo="Cobertura FX y motor de Markov" />
+        <DualidadN4 sitio="Pay Mex Triple · FX Shield" modulo="Cobertura FX y motor de Markov" />
         <StartHere experience="A" incisoDemo={<IncisoPhoneDemo />} />
         {/* Hero */}
         <section className="relative overflow-hidden bg-pm-deep px-4 pb-24 pt-20 text-pm-paper">

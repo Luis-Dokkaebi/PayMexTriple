@@ -14,6 +14,7 @@ import { FeynmanButton } from "@/shared/components/ExecHeader";
 import { MaturityLadder } from "@/shared/components/MaturityLadder";
 import { RiskCalculator } from "@/components/RiskCalculator";
 import { OrquestacionN4 } from "@/shared/components/OrquestacionN4";
+import { DualidadN4 } from "@/shared/components/DualidadN4";
 import { VentureN4 } from "@/shared/components/VentureN4";
 
 const NAV = [
@@ -81,6 +82,7 @@ export default function Home() {
       <main id="contenido">
         <VentureN4 venture="13C" />
         <OrquestacionN4 sitio="Pay Mex Triple · Dynamic" modulo="Agentes recursivos y autoevolución" />
+        <DualidadN4 sitio="Pay Mex Triple · Dynamic" modulo="Agentes recursivos y autoevolución" />
         <StartHere experience="C" incisoDemo={<IncisoPhoneDemo />} />
         <DynamicDemo />
         <RiskCalculator />
